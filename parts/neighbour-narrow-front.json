@@ -1,0 +1,15 @@
+{
+  "slot": "neighbour-narrow-front",
+  "anchor": "middle-lot-front-sill",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 6.42,
+  "height_m": 13.22,
+  "depth_m": 0.199,
+  "divisions": 4,
+  "gauge_m": 0.052,
+  "profile": "high sash"
+}
