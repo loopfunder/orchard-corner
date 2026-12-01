@@ -1,0 +1,15 @@
+{
+  "slot": "orchard-crosswalk",
+  "anchor": "crossing-first-stripe",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 3.06,
+  "height_m": 0.008,
+  "depth_m": 7.44,
+  "divisions": 12,
+  "gauge_m": 0.034,
+  "profile": "middle paint"
+}
