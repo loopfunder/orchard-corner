@@ -1,0 +1,15 @@
+{
+  "slot": "cornice-brackets",
+  "anchor": "fascia-lower-carrier",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 19.99,
+  "height_m": 0.29,
+  "depth_m": 0.295,
+  "divisions": 35,
+  "gauge_m": 0.041,
+  "profile": "middle heel"
+}
