@@ -1,0 +1,15 @@
+{
+  "slot": "shop-awning",
+  "anchor": "centre-awning-wall-rail",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 3.77,
+  "height_m": 0.277,
+  "depth_m": 0.965,
+  "divisions": 16,
+  "gauge_m": 0.038,
+  "profile": "pinstripe"
+}
