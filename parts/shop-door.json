@@ -1,0 +1,15 @@
+{
+  "slot": "shop-door",
+  "anchor": "shop-door-threshold",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.263,
+  "height_m": 2.111,
+  "depth_m": 0.112,
+  "divisions": 9,
+  "gauge_m": 0.058,
+  "profile": "raised meeting rail"
+}
