@@ -1,0 +1,15 @@
+{
+  "slot": "bicycle-rack",
+  "anchor": "rack-inner-shoe-line",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.828,
+  "height_m": 0.783,
+  "depth_m": 0.682,
+  "divisions": 4,
+  "gauge_m": 0.034,
+  "profile": "high shoulder"
+}
