@@ -1,0 +1,15 @@
+{
+  "slot": "areaway-rail",
+  "anchor": "areaway-footing",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.5,
+  "height_m": 0.626,
+  "depth_m": 0.146,
+  "divisions": 9,
+  "gauge_m": 0.029,
+  "profile": "low crossbar"
+}
