@@ -1,0 +1,15 @@
+{
+  "slot": "tree-pit",
+  "anchor": "tree-rim-street-seam",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.062,
+  "height_m": 0.051,
+  "depth_m": 1.24,
+  "divisions": 12,
+  "gauge_m": 0.032,
+  "profile": "wide opening"
+}
