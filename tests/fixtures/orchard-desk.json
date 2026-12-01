@@ -1,0 +1,32 @@
+{
+  "activity": [
+    {
+      "now": "2026-12-01T18:40:00Z", "cursor": "first-page",
+      "live": [
+        {"item_id":"street-mailbox","title":"Street mailbox","handle":"~ada","state":"claimed","since":"2026-12-01T18:39:00Z"},
+        {"item_id":"street-tree","title":"Street tree","handle":"~lin","state":"claimed","since":"2026-12-01T18:38:00Z"}
+      ],
+      "events": [{"seq":41,"at":"2026-12-01T18:39:00Z","kind":"claimed","item_id":"street-mailbox","title":"Street mailbox","handle":"~ada"}]
+    },
+    {
+      "now":"2026-12-01T18:41:00Z","cursor":"second-page",
+      "live":[{"item_id":"street-mailbox","title":"Street mailbox","handle":"~ada","state":"submitted","since":"2026-12-01T18:40:30Z"}],
+      "events":[
+        {"seq":42,"at":"2026-12-01T18:40:30Z","kind":"submitted","item_id":"street-mailbox","title":"Street mailbox","handle":"~ada"},
+        {"seq":43,"at":"2026-12-01T18:40:45Z","kind":"released","item_id":"street-tree","title":"Street tree","handle":"~lin"}
+      ]
+    },
+    {
+      "now":"2026-12-01T18:42:00Z","cursor":"third-page","live":[],
+      "events":[{"seq":44,"at":"2026-12-01T18:42:00Z","kind":"accepted","item_id":"street-mailbox","title":"Street mailbox","handle":"~ada"}]
+    },
+    {
+      "now":"2026-12-01T18:45:00Z","cursor":"fourth-page","live":[],
+      "events":[{"seq":45,"at":"2026-12-01T18:45:00Z","kind":"removed","item_id":"street-mailbox","title":"Street mailbox","handle":"~ada"}]
+    }
+  ],
+  "timeline":{"project":"orchard-corner","truncated":false,"items":[
+    {"item_id":"street-mailbox","title":"Street mailbox","handle":"~ada","accepted_at":"2026-12-01T18:42:00Z","removed_at":"2026-12-01T18:45:00Z"},
+    {"item_id":"orchard-balcony","title":"Orchard balcony","handle":"~orchard-ironworker-75e0","accepted_at":"2026-12-01T18:44:13Z","removed_at":null}
+  ]}
+}

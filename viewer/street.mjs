@@ -1,3 +1,4 @@
+import {slotLabel} from './activity.mjs';
 import {arrivalFrame} from './live.mjs';
 import * as T from '../vendor/three.mjs';
 import {buildMembers, previewDesign} from './geometry.mjs';
@@ -61,7 +62,7 @@ function nearFace(origin, dir, box) {
   return front;
 }
 
-export function createStreet({onSelect, onClear, onActivate, onReady, onError}) {
+export function createStreet({onSelect, onClear, onActivate, onReady, onError, onPoint}) {
   const canvas = document.querySelector('canvas');
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
@@ -78,6 +79,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
   const records = new Map(), animations = new Map();
   let yaw = 0, pitch = 0, view = 'overview', selected = null, poseChanged = true;
   const held = new Set();
+  let visitors=[], focusPoint=null, dirty=true, checking=false;
   const hotspotLayer = document.querySelector('#hotspots');
   const pad = document.querySelector('.pad');
 
@@ -139,7 +141,18 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
       const r = records.get(key);
       if (r?.ghost) r.mesh.material.opacity = opacity;
     }
-    selected = id;
+    selected = id;dirty=true;poseChanged=true;
+  }
+  function settle(mesh) {
+    if (reducedMotion.matches) return;
+    mesh.material.transparent=true;
+    mesh.material.opacity=0;
+    for (const pane of mesh.children) pane.material.opacity=0;
+    mesh.material.depthWrite=false;
+    mesh.position.y=.48;
+    mesh.material.emissive.set(0xb66d2e);
+    mesh.material.emissiveIntensity=.7;
+    animations.set(mesh,performance.now());
   }
   function add(item, design, signature, ghost, arrive) {
     const mesh = partMesh(cube,item,design,ghost);
@@ -147,29 +160,107 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
     const pin = document.createElement('button');
     pin.className = 'hotspot';
     pin.type = 'button';
+    pin.dataset.id=item.item_id;
     pin.setAttribute('aria-label', item.title + ' · ' + item.detail.tier + ' · ' + item.detail.effort.minutes + ' minutes');
     pin.addEventListener('focus', () => {
       if (!pin.dataset.visible) locate(item.item_id);
       onSelect(item.item_id);
     });
+    pin.addEventListener('pointerenter', e=>{if(e.pointerType==='mouse') onSelect(item.item_id);});
     pin.addEventListener('click', () => onActivate(item.item_id));
     hotspotLayer.append(pin);
-    const record = {id:item.item_id, signature, ghost, mesh, pin, center:mesh.boundingBox.getCenter(vec())};
+    const record = {item,id:item.item_id, signature, ghost, mesh, pin, center:mesh.boundingBox.getCenter(vec())};
     records.set(item.item_id,record);
-    if (arrive && !reducedMotion.matches) {
-      mesh.material.transparent = true;
-      mesh.material.opacity = 0;
-      for (const pane of mesh.children) pane.material.opacity = 0;
-      mesh.material.depthWrite = false;
-      mesh.position.y = .48;
-      mesh.material.emissive.set(0xb66d2e);
-      mesh.material.emissiveIntensity = .7;
-      animations.set(mesh,performance.now());
-    }
+    record.baseLabel=pin.getAttribute('aria-label');
+    if (arrive) settle(mesh);
     poseChanged = true;
   }
 
+  // Four uprights, rails and cross-braces around the published mount.
+  function scaffold(box) {
+    const lo=box.min, hi=box.max, x0=lo.x-.1, x1=hi.x+.1, z0=lo.z-.1, z1=hi.z+.1;
+    const y0=lo.y, y1=Math.max(y0+.5,hi.y+.15);
+    const rods=[];
+    for (const x of [x0,x1]) for (const z of [z0,z1]) rods.push([[x,y0,z],[x,y1,z]]);
+    for (const y of [y0,y1]) rods.push([[x0,y,z1],[x1,y,z1]],[[x0,y,z0],[x1,y,z0]]);
+    rods.push([[x0,y0,z1],[x1,y1,z1]],[[x0,y1,z1],[x1,y0,z1]]);
+    const mesh=new T.InstancedMesh(cube,new T.MeshStandardMaterial({color:0xb26a32}),rods.length);
+    const rod=new T.Object3D();
+    rods.forEach(([a,b],i)=>{
+      const start=vec(...a),end=vec(...b),delta=end.clone().sub(start);
+      rod.position.copy(start).lerp(end,.5);
+      rod.scale.set(.045,delta.length(),.045);
+      rod.quaternion.setFromUnitVectors(up,delta.normalize());
+      rod.updateMatrix();mesh.setMatrixAt(i,rod.matrix);
+    });
+    scene.add(mesh);
+    return mesh;
+  }
+  function clearScaffold(r) {
+    if (!r.scaffold) return;
+    scene.remove(r.scaffold);r.scaffold.dispose();r.scaffold.material.dispose();r.scaffold=null;
+  }
+  function placed(id,label) {
+    const r=records.get(id);
+    if (!r) return;
+    r.pin.dataset.placed=label;
+    clearTimeout(r.labelTimer);
+    r.labelTimer=setTimeout(()=>{delete r.pin.dataset.placed;},3500);
+  }
+  function activity(live) {
+    checking=false;
+    for (const r of records.values()) {
+      const row=r.ghost && live?.get(r.id), state=row?.state;
+      const label=slotLabel(row);
+      checking ||= !!state && state!=='claimed';
+      if (r.state===state && r.label===label) continue;
+      r.state=state;r.label=label;dirty=true;
+      if (state==='claimed' && !r.scaffold) r.scaffold=scaffold(r.mesh.boundingBox);
+      if (state!=='claimed') clearScaffold(r);
+      r.checking=!!state && state!=='claimed';
+      if (r.ghost) {
+        r.mesh.material.color.set(r.checking ? 0x24653a : 0x335d59);
+        r.mesh.material.opacity=r.checking || r.id===selected ? .76 : .27;
+      }
+      if (state) r.pin.dataset.state=state;
+      else delete r.pin.dataset.state;
+      r.pin.textContent=label;
+      r.pin.title=label || r.baseLabel;
+      r.pin.setAttribute('aria-label',label ? r.baseLabel+' · '+label : r.baseLabel);
+    }
+  }
+  function replayVisibility(frame,animate) {
+    for (const r of records.values()) {
+      delete r.pin.dataset.placed;
+      const showing=!frame || frame.end || frame.ids.has(r.id);
+      const historical=!!frame?.historical?.has(r.id) && !r.ghost;
+      if (historical && !r.outline) {
+        r.outline=partMesh(cube,r.item,previewDesign(r.item),true);
+        scene.add(r.outline);
+      }
+      if (r.outline) r.outline.visible=historical;
+      if (animate && showing && !historical && !r.mesh.visible && !r.ghost) settle(r.mesh);
+      if (!animate && animations.has(r.mesh)) finishArrival(r.mesh);
+      r.mesh.visible=showing && !historical;
+      r.pin.hidden=!showing;
+    }
+    poseChanged=true;
+  }
+  function setVisitors(peers) {
+    const layer=document.querySelector('#visitors');
+    visitors=peers.map(p=>{
+      const pin=document.createElement('span');
+      pin.className='visitor';pin.title=p.handle;
+      return {pin,center:records.get(p.slot)?.center ?? vec(p.x,.8,p.y)};
+    });
+    layer.replaceChildren(...visitors.map(v=>v.pin));
+    poseChanged=true;
+  }
   function remove(record) {
+    clearScaffold(record);clearTimeout(record.labelTimer);
+    if (record.outline) {
+      scene.remove(record.outline);record.outline.material.dispose();record.outline.dispose();
+    }
     scene.remove(record.mesh);
     record.pin.remove();
     animations.delete(record.mesh);
@@ -203,10 +294,19 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
       .unproject(camera).sub(camera.position).normalize();
     let nearest = Infinity, id = null;
     for (const record of records.values()) {
+      if (!record.mesh.visible && !record.outline?.visible) continue;
       const distance = nearFace(camera.position,ray,record.mesh.boundingBox);
       if (distance < nearest) {nearest=distance; id=record.id;}
     }
-    if (id) onSelect(id);
+    if (id) {
+      const point=records.get(id).center;
+      focusPoint={x:point.x,y:point.z,slot:id};
+      onSelect(id);
+    } else {
+      const reach=ray.y<-.01 ? Math.min(60,-camera.position.y/ray.y) : 15;
+      const point=camera.position.clone().addScaledVector(ray,reach);
+      focusPoint={x:point.x,y:point.z};
+    }
     return id;
   }
 
@@ -215,7 +315,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
     camera.updateMatrixWorld(true);
     const {clientWidth:width,clientHeight:height} = canvas;
     const projected = vec();
-    for (const r of records.values()) {
+    for (const r of [...records.values(),...visitors]) {
       projected.copy(r.center).project(camera);
       const visible = Math.abs(projected.x) <= .99 && Math.abs(projected.y) <= .99 && Math.abs(projected.z) < 1;
       if (visible) {
@@ -227,7 +327,12 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
         r.pin.style.left = '-30px';
       }
     }
-    poseChanged = false;
+    const direction=camera.getWorldDirection(vec());
+    const distance=direction.y<-.01 ? Math.min(60,-camera.position.y/direction.y) : 15;
+    const center=camera.position.clone().addScaledVector(direction,distance);
+    const slot=records.get(selected);
+    focusPoint=slot ? {x:slot.center.x,y:slot.center.z,slot:selected} : {x:center.x,y:center.z};
+    poseChanged = false;dirty=true;
   }
 
   function resize() {
@@ -243,7 +348,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
   resize();
   pose(location.hash.slice(1));
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#catalogue') return;
+    if (location.hash === '#catalogue' || records.has(location.hash.slice(1))) return;
     pose(location.hash.slice(1));
     onClear();
   });
@@ -294,7 +399,10 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
     }
   };
   canvas.onpointerup = e => {
-    if (drag && !drag.moved && !pick(e.clientX,e.clientY)) onClear();
+    if (drag && !drag.moved) {
+      const id=pick(e.clientX,e.clientY);
+      if (id) onActivate(id);else onClear();
+    }
     drag = null;
   };
   canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
@@ -302,6 +410,14 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
   function allowed(x,z) {
     const left = Math.min(-7,...Array.from(records.values(),r=>r.mesh.boundingBox.min.x));
     return x>=left-10 && x<=60 && z>=-27 && z<=65 && !(x>=left-.25 && x<=20.59 && z<=.25 && z>=-15.1);
+  }
+  function finishArrival(mesh) {
+    mesh.position.y=0;mesh.material.opacity=1;mesh.material.emissiveIntensity=0;
+    for (const pane of mesh.children) pane.material.opacity=.34;
+    mesh.material.transparent=false;
+    mesh.material.depthWrite=true;
+    mesh.material.needsUpdate=true;
+    animations.delete(mesh);
   }
   let stamp = 0;
   renderer.setAnimationLoop(now => {
@@ -317,22 +433,25 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError}) 
       if (allowed(camera.position.x,z)) camera.position.z=z;
       poseChanged=true;
     }
+    if (animations.size) dirty=true;
     for (const [mesh,start] of animations) {
       const frame=arrivalFrame(start,now,reducedMotion.matches);
       mesh.position.y=frame.lift;
       mesh.material.opacity=frame.opacity;
       for (const pane of mesh.children) pane.material.opacity=.34*frame.opacity;
       mesh.material.emissiveIntensity=frame.glow;
-      if (frame.done) {
-        mesh.material.transparent=false;
-        mesh.material.depthWrite=true;
-        mesh.material.needsUpdate=true;
-        animations.delete(mesh);
-      }
+      if (frame.done) finishArrival(mesh);
+    }
+    if (checking && !reducedMotion.matches) dirty=true;
+    if (checking && dirty) for (const r of records.values()) if (r.checking) {
+      r.mesh.material.opacity=reducedMotion.matches ? .86 : .6+.32*Math.sin(now/300);
     }
     if (poseChanged) renderPose();
-    renderer.render(scene,camera);
+    if (focusPoint) onPoint?.(focusPoint);
+    if (dirty) {renderer.render(scene,camera);dirty=false;}
   });
-  new T.GLTFLoader().loadAsync('assets/corner.glb').then(gltf=>{scene.add(gltf.scene);onReady();},onError);
-  return {sync,locate,emphasize};
+  new T.GLTFLoader().loadAsync('assets/corner.glb').then(gltf=>{scene.add(gltf.scene);dirty=true;canvas.dataset.ready="true";onReady();},onError);
+  return {sync,locate,emphasize,activity,replayVisibility,setVisitors,placed,
+    replayView(){if(view==='part') pose('overview');},
+  };
 }

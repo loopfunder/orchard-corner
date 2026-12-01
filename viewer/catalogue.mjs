@@ -1,3 +1,4 @@
+import {claimUrl,slotLabel} from './activity.mjs';
 const $ = selector => document.querySelector(selector);
 const make = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -6,8 +7,8 @@ const make = (tag, text, className) => {
   return node;
 };
 
-export function partMeta(item) {
-  return [item.design ? 'Built' : 'Open', item.detail.tier, item.detail.effort.minutes + ' min'].join(' · ');
+export function partMeta(item,activity) {
+  return [item.design ? 'Built' : slotLabel(activity) || 'Open', item.detail.tier, item.detail.effort.minutes + ' min'].join(' · ');
 }
 export function credit(item) {
   return item.builder || 'Builder unrecorded';
@@ -18,7 +19,7 @@ function label(key) {
   return words[0].toUpperCase() + words.slice(1);
 }
 
-export function createCatalogue({onLocate}) {
+export function createCatalogue({onLocate,getActivity}) {
   const cards = $('#cards'), dialog = $('#part-dialog'), arrivals = $('#arrivals');
   const rows = new Map();
   let byId = new Map(), filter = 'all', currentId = null;
@@ -28,7 +29,7 @@ export function createCatalogue({onLocate}) {
     let visible=0;
     for (const [id,row] of rows) {
       const item=byId.get(id);
-      row.hidden = filter==='open' ? !!item.design : filter==='built' && !item.design;
+      row.hidden = filter==='open' ? !!item.design || !!getActivity(id) : filter==='built' && !item.design;
       if (!row.hidden) visible++;
     }
     for (const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
@@ -43,13 +44,17 @@ export function createCatalogue({onLocate}) {
   function detail(id) {
     const item=byId.get(id);
     if (!item) return;
+    if (currentId!==id) $('#copy-status').textContent='';
     currentId=id;
+    const link=new URL(location.href);
+    link.hash=id;
+    history.replaceState(null,'',link);
     const d=item.detail;
     $('#dialog-image').src=item.preview;
     $('#dialog-title').textContent=item.title;
     $('#dialog-summary').textContent=d.summary;
     $('#dialog-meta').textContent=d.tier+' · '+d.effort.minutes+' min · '+d.effort.model+' compute';
-    $('#dialog-status').textContent=item.design?'Built on Orchard Street':'Open on Orchard Street';
+    $('#dialog-status').textContent=item.design?'Built on Orchard Street':slotLabel(getActivity(id)) || 'Open on Orchard Street';
     $('#dialog-facts').replaceChildren();
     $('#facts-title').textContent=item.design?'As built':'Slot details';
     if (item.design) {
@@ -71,12 +76,28 @@ export function createCatalogue({onLocate}) {
       addFact('Estimated work',d.effort.why);
     }
     $('#dialog-needs').replaceChildren(...d.needs.map(s=>make('li',s)));
-    $('#contribute').hidden=!!item.design;
+    $('#contribute').href=claimUrl(id);
+    $('#contribute').hidden=!!item.design || !!getActivity(id);
+    $('#dialog-how').hidden=$('#contribute').hidden;
     $('#locate').disabled=!onLocate.available();
     if (!dialog.open) dialog.showModal();
   }
   $('#dialog-close').onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>{currentId=null;});
+  dialog.addEventListener('close',()=>{
+    if (dialog.open) return;
+    if (location.hash.slice(1)===currentId) history.replaceState(null,'',location.pathname+location.search);
+    currentId=null;
+  });
+  $('#copy-link').onclick=async()=>{
+    const url=new URL(location.pathname,location.origin);
+    url.hash=currentId;
+    try {await navigator.clipboard.writeText(url.href);$('#copy-status').textContent='Link copied';}
+    catch {
+      const field=make('input');
+      field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Part link to copy');
+      $('#copy-status').replaceChildren(field);field.select();
+    }
+  };
   dialog.addEventListener('click',e=>{
     if (e.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
@@ -120,7 +141,7 @@ export function createCatalogue({onLocate}) {
       }
       const img=make('img');
       img.src=item.preview; img.alt=''; img.loading='lazy'; img.decoding='async';
-      row.replaceChildren(img,make('span',partMeta(item),'meta'),make('strong',item.title),make('span',item.detail.summary,'summary'));
+      row.replaceChildren(img,make('span',partMeta(item,getActivity(item.item_id)),'meta'),make('strong',item.title),make('span',item.detail.summary,'summary'));
     }
     setFilter(filter);
     if (currentId && dialog.open) {
@@ -128,5 +149,17 @@ export function createCatalogue({onLocate}) {
       else dialog.close();
     }
   }
-  return {update,detail};
+  function refreshActivity() {
+    let open=0;
+    for (const [id,row] of rows) {
+      const item=byId.get(id), activity=getActivity(id);
+      const meta=partMeta(item,activity);
+      if (row.querySelector('.meta').textContent!==meta) row.querySelector('.meta').textContent=meta;
+      if (!item.design && !activity) open++;
+    }
+    $('#open-count').textContent=open;
+    setFilter(filter);
+    if (dialog.open && currentId) detail(currentId);
+  }
+  return {update,detail,refreshActivity};
 }

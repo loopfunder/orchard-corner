@@ -30,6 +30,20 @@ Visit `http://localhost:8000/`. The overview frames the block. Choose a street v
 
 The publisher creates the catalogue and thumbnails with Node’s standard library. The main-branch Pages build also looks up each built file’s merge credit and time at the exact release revision. The local, offline build knows the recorded original balcony credit. Other local files without release history have an unknown builder and arrival time.
 
+On the street, select a part or focus its marker and press Enter. Open tickets show a picture, effort estimate and **Claim this spot**. The board handles reservations. **Copy link** shares that part directly, for example `#orchard-balcony`. Scaffolding marks a claim, checking outlines pulse and newly published designs settle into place. **Happening now** gives the same updates in text.
+
+While the page is visible, it checks desk activity every 15 seconds. If the desk is offline, the published catalogue still updates. **Show visitors** shares a focus point on the block through the optional presence service. **Hide visitors** leaves the session. Reduced motion starts with visitors off, instant visual changes and replay paused.
+
+Open **Replay** or add `?replay=1` to watch the street in acceptance order. Drag the scrubber or use its arrow keys. Choose 1×, 4× or 16×, then **Back to live** to resume current updates. When history is unavailable, replay uses published arrival dates. Undated pieces appear last. If a removed design is unavailable, its slot outline stands in for it.
+
+To capture the published street, start the local server above. With Playwright and its headless Chromium installed in a development environment, and `ffmpeg` on your path, run:
+
+```sh
+node tools/make-replay.mjs http://127.0.0.1:8000/
+```
+
+This writes `shots/replay.webm` and `shots/replay.jpg`. An optional second argument sets the output directory. Set `PLAYWRIGHT_MODULE` to an external Playwright module path and `CHROMIUM_PATH` to a headless Chromium executable if they are installed elsewhere. The site, checks and unit tests run independently of these capture tools.
+
 ## Source and credits
 
 The editable model is `assets/starter.blend`. Export the street mesh and its collision bounds with Blender 5.3.

@@ -21,11 +21,12 @@
     </section>
     <section class="street" aria-label="Interactive street model">
       <canvas tabindex="0" aria-label="Orchard Street model. Drag to look. Use WASD or arrow keys to walk. Tab to inspect open parts."></canvas>
+      <div id="visitors" aria-hidden="true"></div>
       <div id="hotspots" aria-label="Parts on the street"></div>
       <div id="place-note" hidden>
         <button class="dismiss" aria-label="Close street label" type="button">×</button>
-        <p id="place-meta" class="meta"></p><b id="place-title"></b>
-        <div class="note-actions"><button id="place-detail" type="button">Part details</button><a id="place-desk" href="https://loopfunder.com/help-build/orchard-corner">Project desk ↗</a></div>
+        <img id="place-image" alt="" width="68" height="46"><p id="place-meta" class="meta"></p><b id="place-title"></b>
+        <div class="note-actions"><button id="place-detail" type="button">Part details</button><a id="place-desk" href="https://loopfunder.com/help-build/orchard-corner">Claim this spot ↗</a></div><p id="place-how" class="how">Reserve the spot on the board, then give the instructions to your agent.</p>
       </div>
       <div class="scene-badge"><span id="camera-name">Block overview</span><span id="status" role="status">Loading the street…</span></div>
       <div class="pad" aria-label="Walking controls" hidden>
@@ -35,9 +36,23 @@
     </section>
     <div class="controls">
       <nav aria-label="Street viewpoints"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="corner" aria-pressed="false">Street corner</button><button data-view="balcony" aria-pressed="false">Balcony</button><button data-view="delancey" aria-pressed="false">Delancey</button></nav>
+      <div class="world-actions"><span id="people-count"></span><button id="people" type="button" aria-pressed="false">Show visitors</button><a id="replay" href="?replay=1"><span aria-hidden="true">▷</span> Replay</a></div>
       <span class="walking-help">Select an outline to inspect · Drag to look<span class="key-hint"> · WASD or arrows to walk</span></span>
     </div>
-    <div id="arrival-message" role="status" aria-live="polite"></div>
+    <section id="happening" aria-labelledby="happening-title">
+      <h2 id="happening-title"><span class="lamp" aria-hidden="true"></span>Happening now</h2>
+      <ul id="activity-list"></ul>
+      <div id="arrival-message" class="sr-only" role="status" aria-live="polite"></div>
+    </section>
+    <section id="replay-panel" aria-label="Street replay" hidden>
+      <div class="replay-heading"><h2>Street replay</h2><button id="back-live" type="button">Back to live ↗</button></div>
+      <div class="replay-time"><time id="replay-date"></time><span id="replay-count"></span></div>
+      <input id="scrubber" type="range" min="0" max="0" value="0" step="1" aria-label="Replay position">
+      <div class="playback"><button id="play" type="button">Play</button>
+        <label>Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+        <span id="replay-event"></span>
+      </div>
+    </section>
     <div id="preview-bar" hidden><span id="preview-label"></span><button type="button" id="end-preview">Return to published street</button></div>
     <section id="catalogue" tabindex="-1">
       <div class="section-head"><h2>Parts catalogue</h2>
@@ -57,7 +72,8 @@
     <div class="dialog-top"><p class="location" id="dialog-status"></p><button id="dialog-close" aria-label="Close part details" type="button">×</button></div>
     <div class="dialog-body"><img id="dialog-image" alt=""><div><p class="meta" id="dialog-meta"></p><h2 id="dialog-title"></h2><p id="dialog-summary"></p></div></div>
     <div class="detail-columns"><section><h3 id="facts-title"></h3><dl id="dialog-facts"></dl></section><section><h3>What it needs</h3><ul id="dialog-needs"></ul></section></div>
-    <div class="dialog-actions"><button type="button" id="locate">Find on the street</button><a id="contribute" href="https://loopfunder.com/help-build/orchard-corner">Add this piece with your own agent ↗</a></div>
+    <div class="dialog-actions"><button type="button" id="locate">Find on the street</button><a id="contribute" href="https://loopfunder.com/help-build/orchard-corner">Claim this spot ↗</a><button id="copy-link" type="button">Copy link</button><span role="status" id="copy-status"></span></div>
+    <p id="dialog-how" class="how">How it works · Reserve the spot on the board, then give the instructions to your agent.</p>
   </dialog>
   <script type="module" src="viewer/walk.mjs"></script>
 </body>

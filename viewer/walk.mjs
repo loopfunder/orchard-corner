@@ -1,23 +1,38 @@
+import {watchActivity,claimUrl,validHandle} from './activity.mjs';
+import {worldPresence} from './presence.mjs';
+import {playback} from './playback.mjs';
+import {happeningStrip} from './happening.mjs';
 import {watchCatalogue} from './live.mjs';
 import {createStreet} from './street.mjs';
-import {createCatalogue, partMeta, credit} from './catalogue.mjs';
+import {createCatalogue, partMeta} from './catalogue.mjs';
 import {previewItem} from './preview.mjs';
 import {validateDesign} from './design-check.mjs';
 import {parseStrictJson} from './design-json.mjs';
 
 const $ = selector => document.querySelector(selector);
 let street, items = [], live = true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let activity=null, visitorsWanted=!reduced.matches, presenceEnabled=null, presenceJoined=false, peopleCount=0;
+let closed=false, catalogueReady=false;
+const observed=new Map();
 let selected = null, preview = null, previewRevision = 0, sceneProblem = '';
 const byId = id => items.find(i=>i.item_id===id);
 
-function showLabel(id) {
+const getActivity=id=>{
+  if (byId(id)?.design) return null;
+  return activity?.live.get(id) || (activity?.accepted.has(id) ? {state:'accepted'} : null);
+};
+function showLabel(id,force=false) {
   const item=byId(id);
   if (!item) return;
-  if (selected===id && !$('#place-note').hidden) return;
+  if (!force && selected===id && !$('#place-note').hidden) return;
   selected=id;
   $('#place-title').textContent=item.title;
-  $('#place-meta').textContent=partMeta(item);
-  $('#place-desk').hidden=!!item.design;
+  $('#place-meta').textContent=partMeta(item,getActivity(id));
+  $('#place-image').src=item.preview;
+  $('#place-desk').href=claimUrl(id);
+  $('#place-desk').hidden=!!item.design || !!getActivity(id) || player.active;
+  $('#place-how').hidden=$('#place-desk').hidden;
   $('#place-note').hidden=false;
   street?.emphasize(id);
 }
@@ -34,7 +49,7 @@ function findPart(id) {
   canvas.focus({preventScroll:true});
   canvas.scrollIntoView({block:'center'});
 }
-const catalogue=createCatalogue({onLocate:{available:()=>!!street,show:findPart}});
+const catalogue=createCatalogue({getActivity,onLocate:{available:()=>!!street,show:findPart}});
 $('#place-detail').onclick=()=>catalogue.detail(selected);
 $('#place-note .dismiss').onclick=()=>{clearLabel();$('canvas').focus({preventScroll:true});};
 window.addEventListener('keydown',e=>{
@@ -43,8 +58,13 @@ window.addEventListener('keydown',e=>{
 
 try {
   street=createStreet({
-    onSelect:showLabel,onClear:clearLabel,
-    onActivate:id=>catalogue.detail(id),
+    onSelect:showLabel,onClear:clearLabel,onPoint:p=>presence.move(p),
+    onActivate:id=>{
+      if (byId(id)?.design || player.active) {catalogue.detail(id);return;}
+      showLabel(id,true);
+      const action=$('#place-desk').hidden?$('#place-detail'):$('#place-desk');
+      action.focus({preventScroll:true});
+    },
     onReady:()=>{if (!preview && !$('#status').dataset.catalogueError) $('#status').textContent='';},
     onError:()=>{sceneProblem='Street model unavailable · Reload to retry';$('#status').textContent=sceneProblem;},
   });
@@ -139,22 +159,82 @@ async function proposal(id) {
   } catch(error) {if (revision===previewRevision) previewError(error);}
 }
 
+const renderStrip=happeningStrip(id=>catalogue.detail(id));
+function syncActivity() {
+  street?.activity(player.active?null:activity?.live);
+  catalogue.refreshActivity();
+  renderStrip(items,activity,observed);
+  if (selected) showLabel(selected,true);
+}
+function routePart() {
+  const id=location.hash.slice(1);
+  if (byId(id)) {street?.locate(id);catalogue.detail(id);}
+}
+window.addEventListener('hashchange',routePart);
 function update(nextItems, arrivals, initial) {
-  street?.sync(nextItems,preview,new Set(arrivals.map(i=>i.item_id)));
-  items=nextItems;
+  for (const next of nextItems) {
+    if (!next.design && byId(next.item_id)?.design) activity?.accepted.delete(next.item_id);
+  }
+  items=nextItems;catalogueReady=true;
+  $('#replay').removeAttribute('aria-disabled');
+  for (const item of arrivals) observed.set(item.item_id,new Date().toISOString());
+  for (const item of items) if (!item.design) observed.delete(item.item_id);
+  street?.sync(items,preview,new Set(arrivals.map(i=>i.item_id)));
+  for (const item of arrivals) {
+    const handle=validHandle(item.builder)||validHandle(activity?.accepted.get(item.item_id)?.handle);
+    street?.placed(item.item_id,handle?'Placed by '+handle:'Placed · builder unrecorded');
+  }
   catalogue.update(items);
-  if (selected) {
-    const id=selected;
-    clearLabel();
-    showLabel(id);
-  }
-  if (arrivals.length) {
-    $('#arrival-message').textContent=arrivals.map(item=>'Arrived · '+item.title+' · '+credit(item)).join('  /  ');
-  }
-  const id=initial && new URLSearchParams(location.search).get('proposal');
-  if (id && previewRevision===0) void proposal(id);
+  syncActivity();
+  if (!initial) return;
+  const query=new URLSearchParams(location.search);
+  if (query.get('replay')==='1') void player.enter();
+  else if (query.get('proposal') && previewRevision===0) void proposal(query.get('proposal'));
+  else routePart();
+  syncPresence();
 }
 
+function presenceUI() {
+  const n=peopleCount;
+  $('#people-count').textContent=presenceJoined && n>0 ? n+(n===1?' person here':' people here') : '';
+  $('#people').textContent=visitorsWanted?'Hide visitors':'Show visitors';
+  $('#people').setAttribute('aria-pressed',String(visitorsWanted));
+}
+const presence=worldPresence({onChange:(peers,count)=>{
+  peopleCount=count;street?.setVisitors(peers);presenceUI();
+}});
+function syncPresence() {
+  const enable=catalogueReady && !!street && visitorsWanted && !player.active && !document.hidden && !closed;
+  if (enable===presenceEnabled) return;
+  presenceEnabled=enable;presenceJoined=false;
+  presenceUI();
+  void presence.enable(enable).then(ok=>{
+    if (presenceEnabled!==enable) return;
+    presenceJoined=ok;
+    if (enable && !ok) {visitorsWanted=false;presenceEnabled=null;}
+    presenceUI();
+  });
+}
+$('#people').onclick=()=>{visitorsWanted=!visitorsWanted;syncPresence();presenceUI();};
+reduced.addEventListener('change',()=>{visitorsWanted=!reduced.matches;syncPresence();});
+const desk=watchActivity({
+  onUpdate:next=>{activity=next;syncActivity();},
+  onOffline:()=>{if (activity?.live.size) {activity={...activity,online:false,live:new Map()};syncActivity();}},
+});
+const player=playback({items:()=>items,reduced,
+  draw:(frame,animate)=>{
+    street?.replayVisibility(frame,animate);
+    street?.activity(!frame || frame.end ? activity?.live : null);
+  },
+  onMode:replay=>{
+    if (replay) {stopPreview();street?.replayView();}
+    clearLabel();syncActivity();syncReaders();
+  },
+});
+$('#replay').setAttribute('aria-disabled','true');
+$('#replay').addEventListener('click',e=>{
+  if (!catalogueReady) {e.preventDefault();e.stopImmediatePropagation();}
+},true);
 const watcher=watchCatalogue({
   onUpdate:update,
   onFailure:({initial})=>{
@@ -163,6 +243,7 @@ const watcher=watchCatalogue({
     if (initial) $('#catalogue-status').textContent='The catalogue could not load.';
   },
   onSuccess:()=>{
+    renderStrip(items,activity,observed);
     if (!$('#status').dataset.catalogueError) return;
     delete $('#status').dataset.catalogueError;
     $('#status').textContent=preview ? 'Unpublished preview' : sceneProblem;
@@ -173,10 +254,15 @@ $('#live').onclick=()=>{
   live=!live;
   $('#live').setAttribute('aria-pressed',String(live));
   $('#live-text').textContent=live?'Live updates':'Paused';
-  watcher.setLive(live);
+  syncReaders();
 };
-window.addEventListener('pagehide',event=>{
-  if (event.persisted) watcher.setLive(false);
-  else watcher.dispose();
-});
-window.addEventListener('pageshow',event=>{if (event.persisted) watcher.setLive(live);});
+function syncReaders() {
+  const enabled=!closed && !document.hidden && !player.active && live;
+  watcher.setLive(enabled);
+  desk.setLive(enabled);
+  syncPresence();
+}
+document.addEventListener('visibilitychange',syncReaders);
+window.addEventListener('pagehide',()=>{closed=true;player.pause();syncReaders();});
+window.addEventListener('pageshow',()=>{closed=false;syncReaders();});
+syncReaders();
