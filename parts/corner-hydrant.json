@@ -1,0 +1,15 @@
+{
+  "slot": "corner-hydrant",
+  "anchor": "hydrant-flange-centre",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 0.624,
+  "height_m": 0.742,
+  "depth_m": 0.349,
+  "divisions": 10,
+  "gauge_m": 0.029,
+  "profile": "domed bolts"
+}
