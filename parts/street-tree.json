@@ -1,0 +1,15 @@
+{
+  "slot": "street-tree",
+  "anchor": "tree-root-collar",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.55,
+  "height_m": 3.53,
+  "depth_m": 1.08,
+  "divisions": 12,
+  "gauge_m": 0.043,
+  "profile": "offset sprays"
+}
