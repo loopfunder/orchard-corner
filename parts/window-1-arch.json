@@ -1,0 +1,15 @@
+{
+  "slot": "window-1-arch",
+  "anchor": "south-spring-1",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.18,
+  "height_m": 0.413,
+  "depth_m": 0.083,
+  "divisions": 17,
+  "gauge_m": 0.041,
+  "profile": "high hood"
+}
