@@ -1,0 +1,15 @@
+{
+  "slot": "street-lamp",
+  "anchor": "lamp-base-centre",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 0.805,
+  "height_m": 5.04,
+  "depth_m": 0.429,
+  "divisions": 16,
+  "gauge_m": 0.058,
+  "profile": "opal globe"
+}
