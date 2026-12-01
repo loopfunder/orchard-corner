@@ -1,0 +1,11 @@
+{
+  "slot": "window-3-sill",
+  "anchor": "centre-stool-3",
+  "offset_m": [0, 0, 0],
+  "width_m": 1.34,
+  "height_m": 0.139,
+  "depth_m": 0.214,
+  "divisions": 5,
+  "gauge_m": 0.028,
+  "profile": "deep throat"
+}

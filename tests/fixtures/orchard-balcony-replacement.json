@@ -1,0 +1,10 @@
+{
+  "slot": "orchard-balcony",
+  "width_m": 3.64,
+  "projection_m": 0.897,
+  "rail_height_m": 0.97,
+  "front_pickets": 20,
+  "side_pickets": 5,
+  "deck_bars": 32,
+  "finish": "blackened-iron"
+}

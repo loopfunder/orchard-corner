@@ -1,0 +1,83 @@
+{
+  "item_id": "street-mailbox",
+  "title": "Form the hooded mailbox",
+  "brief": "Stand the mailbox outside the adjoining shop. Its rolled hood shelters a blank mail mouth while two recessed legs lift the case off the pavement. Mount at mailbox-sole (metres, Y up). Feet, legs, case, rolled hood, mail slot and a separately projecting pull. Use low mouth / middle mouth / high mouth and tune the dimensions in spec.ranges. Check street-mailbox locally before submission.",
+  "acceptance": "Automatic standard check. Supply 7–13 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/street-mailbox.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "mailbox",
+    "anchor": {
+      "name": "mailbox-sole",
+      "at": [
+        -2.27,
+        0.075,
+        2.56
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.48,
+        0.66
+      ],
+      "height_m": [
+        1.08,
+        1.36
+      ],
+      "depth_m": [
+        0.43,
+        0.58
+      ],
+      "divisions": [
+        3,
+        13
+      ],
+      "gauge_m": [
+        0.023,
+        0.039
+      ]
+    },
+    "profiles": [
+      "low mouth",
+      "middle mouth",
+      "high mouth"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 7
+    },
+    "envelope": {
+      "min": [
+        -2.618,
+        0.056,
+        2.232
+      ],
+      "max": [
+        -1.922,
+        1.444,
+        2.926
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Stand the mailbox outside the adjoining shop. Its rolled hood shelters a blank mail mouth while two recessed legs lift the case off the pavement.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Keep the opening readable under the curved hood."
+    },
+    "preview": "thumbs/slot-street-mailbox.svg",
+    "needs": [
+      "Feet, legs, case, rolled hood, mail slot and a separately projecting pull.",
+      "At least 7 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of mailbox-sole."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "item_id": "shop-south-bay",
+  "title": "Frame the south display bay",
+  "brief": "Divide the shop display against the southern party wall. The high crossbars and kickplates set the street-level rhythm before the entrance. Mount at south-shop-sill (metres, Y up). A plinth, head, mullions, crossbars and kickplates framing individual panes. Use low rail / middle rail / high rail and tune the dimensions in spec.ranges. Check shop-south-bay locally before submission.",
+  "acceptance": "Automatic standard check. Supply 4–8 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-south-bay.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "storefront",
+    "anchor": {
+      "name": "south-shop-sill",
+      "at": [
+        2.02,
+        0.41,
+        0.01
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        3.7,
+        3.91
+      ],
+      "height_m": [
+        2.6,
+        2.69
+      ],
+      "depth_m": [
+        0.1,
+        0.19
+      ],
+      "divisions": [
+        2,
+        8
+      ],
+      "gauge_m": [
+        0.04,
+        0.075
+      ]
+    },
+    "profiles": [
+      "low rail",
+      "middle rail",
+      "high rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 4
+    },
+    "envelope": {
+      "min": [
+        0.046,
+        0.391,
+        -0.009
+      ],
+      "max": [
+        3.994,
+        3.118,
+        0.218
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Divide the shop display against the southern party wall. The high crossbars and kickplates set the street-level rhythm before the entrance.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Set a coherent display rhythm between the two fixed shop boundaries."
+    },
+    "preview": "thumbs/slot-shop-south-bay.svg",
+    "needs": [
+      "A plinth, head, mullions, crossbars and kickplates framing individual panes.",
+      "At least 4 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of south-shop-sill."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "item_id": "neighbour-narrow-front",
+  "title": "Glaze the narrow-front tenement",
+  "brief": "Give the next tenement a four-storey stack of shop panes and divided sashes. Its upper belts end shy of the roof so the lower parapet remains visible. Mount at middle-lot-front-sill (metres, Y up). Four storeys of window reveals and split sashes with meeting rails, sills and continuous belts. Use low sash / mid sash / high sash and tune the dimensions in spec.ranges. Check neighbour-narrow-front locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 3–5 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/neighbour-narrow-front.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "frontage",
+    "anchor": {
+      "name": "middle-lot-front-sill",
+      "at": [
+        -10.3,
+        0.075,
+        0.013
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        6.3,
+        6.62
+      ],
+      "height_m": [
+        12.8,
+        13.45
+      ],
+      "depth_m": [
+        0.14,
+        0.23
+      ],
+      "divisions": [
+        2,
+        5
+      ],
+      "gauge_m": [
+        0.033,
+        0.064
+      ]
+    },
+    "profiles": [
+      "low sash",
+      "mid sash",
+      "high sash"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 3
+    },
+    "envelope": {
+      "min": [
+        -13.629,
+        0.056,
+        -0.006
+      ],
+      "max": [
+        -6.972,
+        13.438,
+        0.271
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Give the next tenement a four-storey stack of shop panes and divided sashes. Its upper belts end shy of the roof so the lower parapet remains visible.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 22,
+      "model": "heavy",
+      "why": "Carry a window rhythm through four storeys and relate its bays to the next lot."
+    },
+    "preview": "thumbs/slot-neighbour-narrow-front.svg",
+    "needs": [
+      "Four storeys of window reveals and split sashes with meeting rails, sills and continuous belts.",
+      "At least 3 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of middle-lot-front-sill."
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "item_id": "cornice-dentils",
+  "title": "Cut the dentil course",
+  "brief": "Run a finer row of zinc-faced teeth between the modillions and roof moulding. The little shadows should still read when looking up from the crossing. Mount at fascia-tooth-bed (metres, Y up). An unbroken fillet and bed with spaced, faced teeth and a repeating long-tooth accent. Use fourth accent / third accent / paired accent and tune the dimensions in spec.ranges. Check cornice-dentils locally before submission.",
+  "acceptance": "Automatic standard check. Supply 36–62 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/cornice-dentils.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "dentils",
+    "anchor": {
+      "name": "fascia-tooth-bed",
+      "at": [
+        10.17,
+        16.37,
+        0.1805
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        19.9,
+        20.18
+      ],
+      "height_m": [
+        0.1,
+        0.138
+      ],
+      "depth_m": [
+        0.1,
+        0.16
+      ],
+      "divisions": [
+        18,
+        62
+      ],
+      "gauge_m": [
+        0.018,
+        0.027
+      ]
+    },
+    "profiles": [
+      "fourth accent",
+      "third accent",
+      "paired accent"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 36
+    },
+    "mount_reach_m": 0.0245,
+    "envelope": {
+      "min": [
+        0.062,
+        16.338,
+        0.162
+      ],
+      "max": [
+        20.278,
+        16.527,
+        0.384
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Run a finer row of zinc-faced teeth between the modillions and roof moulding. The little shadows should still read when looking up from the crossing.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Count the teeth and keep the ends of the course even."
+    },
+    "preview": "thumbs/slot-cornice-dentils.svg",
+    "needs": [
+      "An unbroken fillet and bed with spaced, faced teeth and a repeating long-tooth accent.",
+      "At least 36 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of fascia-tooth-bed."
+    ]
+  }
+}

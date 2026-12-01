@@ -1,0 +1,83 @@
+{
+  "item_id": "corner-hydrant",
+  "title": "Install the corner hydrant",
+  "brief": "Place a compact hydrant back from the pedestrian crossing. Two opposed outlets and a bolted bonnet distinguish its cast silhouette from the line of bollards. Mount at hydrant-flange-centre (metres, Y up). A foot flange, barrel, flanged shoulders, opposed capped nozzles and a bolted bonnet. Use flat bolts / raised bolts / domed bolts and tune the dimensions in spec.ranges. Check corner-hydrant locally before submission.",
+  "acceptance": "Automatic standard check. Supply 6–10 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/corner-hydrant.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "hydrant",
+    "anchor": {
+      "name": "hydrant-flange-centre",
+      "at": [
+        19.02,
+        0.075,
+        2.64
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.47,
+        0.67
+      ],
+      "height_m": [
+        0.67,
+        0.88
+      ],
+      "depth_m": [
+        0.29,
+        0.39
+      ],
+      "divisions": [
+        3,
+        10
+      ],
+      "gauge_m": [
+        0.019,
+        0.031
+      ]
+    },
+    "profiles": [
+      "flat bolts",
+      "raised bolts",
+      "domed bolts"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 6
+    },
+    "envelope": {
+      "min": [
+        18.657,
+        0.057,
+        2.427
+      ],
+      "max": [
+        19.383,
+        0.973,
+        2.853
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Place a compact hydrant back from the pedestrian crossing. Two opposed outlets and a bolted bonnet distinguish its cast silhouette from the line of bollards.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Compare the flange and nozzle proportions at pedestrian eye level."
+    },
+    "preview": "thumbs/slot-corner-hydrant.svg",
+    "needs": [
+      "A foot flange, barrel, flanged shoulders, opposed capped nozzles and a bolted bonnet.",
+      "At least 6 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of hydrant-flange-centre."
+    ]
+  }
+}

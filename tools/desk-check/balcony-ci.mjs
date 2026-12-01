@@ -1,7 +1,25 @@
-import {readFileSync,writeFileSync} from 'node:fs';
-import {join} from 'node:path';
-import {runTemplateCheck} from './template-check.mjs';
-const dir=process.argv[2], gate=JSON.parse(readFileSync(join(dir,'gate.json')));
-if(gate.path!=='parts/orchard-balcony.json'||gate.item_id!=='orchard-balcony')throw Error('Wrong slot.');
-const v=gate.kind==='remove'?{accepted:true,stage:'balcony',item_id:gate.item_id,summary:'Checked project removal.'}:runTemplateCheck({text:readFileSync(join(dir,'submission.json'),'utf8'),itemId:gate.item_id});
-writeFileSync(join(dir,'verdict.json'),JSON.stringify(v));
+// Runs from the trusted event-base checkout, after receipt verification.
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readBaseJson, loadProject, finish, safeText, decodeUtf8, readBoundedFile } from './lib/common.mjs';
+import { verifyReceipt } from './receipt.mjs';
+import { runTemplateCheck } from './template-check.mjs';
+
+const out = process.argv[2], stage = 'balcony';
+try {
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const project = loadProject(join(root,'desk/project.json'));
+  const gate = readBaseJson(join(out,'gate.json'));
+  const id = verifyReceipt({out,project,gate});
+  let verdict;
+  if (gate.kind === 'remove') {
+    verdict = {accepted:true,stage,item_id:id,summary:'Checked project removal.'};
+  } else {
+    const data = decodeUtf8(readBoundedFile(join(out,gate.file),gate.bytes,{nonExecutable:true}));
+    if (data.reason) throw Error(data.reason);
+    verdict = runTemplateCheck({text:data.text,itemId:id});
+  }
+  process.exitCode = finish(out,verdict);
+} catch (error) {
+  process.exitCode = finish(out,{accepted:false,stage,reason:safeText(error.message)});
+}

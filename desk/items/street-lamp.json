@@ -1,0 +1,83 @@
+{
+  "item_id": "street-lamp",
+  "title": "Raise the crook-arm lamp",
+  "brief": "Set a cast street light just inside the Orchard kerb. Its crook leans toward the corner and carries a pale globe above eye level. Mount at lamp-base-centre (metres, Y up). Plinth, cast pedestal, tapered stages, crook, collars, shade and suspended globe. Use narrow globe / opal globe / broad globe and tune the dimensions in spec.ranges. Check street-lamp locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 9–17 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/street-lamp.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "lamp",
+    "anchor": {
+      "name": "lamp-base-centre",
+      "at": [
+        6.3054,
+        0.075,
+        2.65
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.61,
+        0.86
+      ],
+      "height_m": [
+        4.7,
+        5.18
+      ],
+      "depth_m": [
+        0.36,
+        0.48
+      ],
+      "divisions": [
+        4,
+        17
+      ],
+      "gauge_m": [
+        0.047,
+        0.075
+      ]
+    },
+    "profiles": [
+      "narrow globe",
+      "opal globe",
+      "broad globe"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 9
+    },
+    "envelope": {
+      "min": [
+        6.047,
+        0.057,
+        2.392
+      ],
+      "max": [
+        7.436,
+        5.256,
+        2.908
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Set a cast street light just inside the Orchard kerb. Its crook leans toward the corner and carries a pale globe above eye level.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 17,
+      "model": "heavy",
+      "why": "Tune the silhouette of the crook and globe from the opposite kerb."
+    },
+    "preview": "thumbs/slot-street-lamp.svg",
+    "needs": [
+      "Plinth, cast pedestal, tapered stages, crook, collars, shade and suspended globe.",
+      "At least 9 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of lamp-base-centre."
+    ]
+  }
+}

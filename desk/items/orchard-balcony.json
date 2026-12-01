@@ -1,7 +1,77 @@
 {
-  "item_id":"orchard-balcony",
-  "title":"Build the lower fire-escape balcony at 103 Orchard",
-  "brief":"Walk https://loopfunder.github.io/orchard-corner/#balcony and inspect the exterior reference linked in README.md. On the Orchard facade, fit the lowest platform of the fire escape nearest Delancey, above the shop. The existing staircase and its anchor stay in place. Choose dimensions and iron member counts from the documented envelope. Check your one new file with node tools/desk-check/local.mjs parts/orchard-balcony.json. Optionally load your local JSON in the preview to see it fitted.",
-  "acceptance":"Only parts/orchard-balcony.json is added. Eight fields pass the project verifier. Compare the two-window span, railing proportions, grated deck and meeting with the stair against the fixed view in the preview. Creator reviews the silhouette.",
-  "slot_path":"parts/orchard-balcony.json","check_kind":"creator","points":1,"depends_on":[]
+  "item_id": "orchard-balcony",
+  "title": "Build the lower fire-escape balcony at 103 Orchard",
+  "brief": "Fit the lower platform nearest Delancey. The original eight-field ironwork format spans two windows with a grated deck, diagonal braces, side returns and an open front rail.",
+  "acceptance": "The recorded 3.69 m balcony was accepted under the first desk rules. A replacement mounts at the new rear wall tie and must pass the original eight-field ranges, 0.23 m maximum front interval, 16 or more intervals, exact mounting envelope and current scene and neighbour checks.",
+  "slot_path": "parts/orchard-balcony.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "The first outside builder fitted the bottom platform of the stack nearest Delancey. Its blackened rails span two windows, with 31 grate bars and diagonal underside braces.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 6,
+      "model": "light",
+      "why": "Fit one fixed mounting position and count the front, side and deck members."
+    },
+    "needs": [
+      "Eight original dimensions, counts and finish fields.",
+      "A grated deck, paired braces, front rail and two returns.",
+      "Front intervals no wider than 0.23 m."
+    ],
+    "preview": "thumbs/orchard-balcony.svg"
+  },
+  "spec": {
+    "family": "legacy-balcony",
+    "anchor": {
+      "name": "corner-original-back-stringer",
+      "at": [
+        15.5601,
+        4.04,
+        0.1
+      ]
+    },
+    "replacement_anchor": {
+      "name": "corner-renewal-wall-tie",
+      "at": [
+        15.5601,
+        4.04,
+        0.0225
+      ]
+    },
+    "replacement_envelope": {
+      "min": [
+        13.62,
+        3.45,
+        0.0225
+      ],
+      "max": [
+        17.52,
+        5.1,
+        1.09
+      ]
+    },
+    "tolerance_m": 0.01,
+    "envelope": {
+      "min": [
+        13.62,
+        3.45,
+        0
+      ],
+      "max": [
+        17.52,
+        5.1,
+        1.09
+      ]
+    },
+    "limits": {
+      "min_members": 48,
+      "max_members": 96,
+      "min_roles": 5,
+      "min_distance": 0.012,
+      "min_divisions": 16,
+      "max_spacing_m": 0.23
+    }
+  }
 }

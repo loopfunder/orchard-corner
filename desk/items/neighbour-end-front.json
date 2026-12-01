@@ -1,0 +1,83 @@
+{
+  "item_id": "neighbour-end-front",
+  "title": "Build the end-of-block bays",
+  "brief": "Finish the visible block with four floors of tighter window bays against the far southern shell. Let the continuous sill lines step down from the taller tenement next door. Mount at south-lot-front-sill (metres, Y up). Four storeys of window reveals and split sashes with meeting rails, sills and continuous belts. Use low sash / mid sash / high sash and tune the dimensions in spec.ranges. Check neighbour-end-front locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 3–6 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/neighbour-end-front.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "frontage",
+    "anchor": {
+      "name": "south-lot-front-sill",
+      "at": [
+        -17.1,
+        0.075,
+        0.013
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        6.3,
+        6.62
+      ],
+      "height_m": [
+        10.75,
+        11.72
+      ],
+      "depth_m": [
+        0.15,
+        0.24
+      ],
+      "divisions": [
+        2,
+        6
+      ],
+      "gauge_m": [
+        0.038,
+        0.07
+      ]
+    },
+    "profiles": [
+      "low sash",
+      "mid sash",
+      "high sash"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 3
+    },
+    "envelope": {
+      "min": [
+        -20.434,
+        0.057,
+        -0.006
+      ],
+      "max": [
+        -13.766,
+        11.743,
+        0.281
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Finish the visible block with four floors of tighter window bays against the far southern shell. Let the continuous sill lines step down from the taller tenement next door.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 22,
+      "model": "heavy",
+      "why": "Carry a window rhythm through four storeys and relate its bays to the next lot."
+    },
+    "preview": "thumbs/slot-neighbour-end-front.svg",
+    "needs": [
+      "Four storeys of window reveals and split sashes with meeting rails, sills and continuous belts.",
+      "At least 3 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of south-lot-front-sill."
+    ]
+  }
+}

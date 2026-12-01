@@ -1,92 +1,182 @@
-import * as T from '../vendor/three.mjs';
-import {validate} from './balcony.mjs';
-const canvas=document.querySelector('canvas'),status=document.querySelector('#status');
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(49,1,.08,300);
-scene.background=new T.Color(0xbbcdd8);
-let renderer;
-try{renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}
-catch(e){status.textContent='3D unavailable on this device. Download the Blender source below.';throw e;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
-scene.add(new T.HemisphereLight(0xf4f4ff,0xb7a390,2.1));
-const sun=new T.DirectionalLight(0xffeccd,2.2);sun.position.set(19,36,27);scene.add(sun);
-const vec=(x,y,z)=>new T.Vector3(x,y,z);
-const w=20.34;
-let yaw=0,pitch=0, ready=false,part=null;
-const views={
- corner:[[31,2.0,29],[10.3,7.6,-1]],
- balcony:[[19.1,1.70,8.4],[w*.765,4.4,.4]],
- delancey:[[30.5,1.70,-13],[18.3,6.2,-4]]
-};
-function pose(id){
- if(!views[id])id='corner';
- const [p,t]=views[id];camera.position.set(...p);
- if(id==='corner'&&innerWidth<650)camera.position.add(vec(9,0,13));
- const d=vec(...t).sub(camera.position).normalize();yaw=Math.atan2(-d.x,-d.z);pitch=Math.asin(d.y);
- for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===id));
+import {watchCatalogue} from './live.mjs';
+import {createStreet} from './street.mjs';
+import {createCatalogue, partMeta, credit} from './catalogue.mjs';
+import {previewItem} from './preview.mjs';
+import {validateDesign} from './design-check.mjs';
+import {parseStrictJson} from './design-json.mjs';
+
+const $ = selector => document.querySelector(selector);
+let street, items = [], live = true;
+let selected = null, preview = null, previewRevision = 0, sceneProblem = '';
+const byId = id => items.find(i=>i.item_id===id);
+
+function showLabel(id) {
+  const item=byId(id);
+  if (!item) return;
+  if (selected===id && !$('#place-note').hidden) return;
+  selected=id;
+  $('#place-title').textContent=item.title;
+  $('#place-meta').textContent=partMeta(item);
+  $('#place-desk').hidden=!!item.design;
+  $('#place-note').hidden=false;
+  street?.emphasize(id);
 }
-function resize(){const {width,height}=canvas.getBoundingClientRect();renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(canvas);resize();pose(location.hash.slice(1));
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.view);pose(b.dataset.view);canvas.focus({preventScroll:true});};
-window.addEventListener('hashchange',()=>pose(location.hash.slice(1)));
-const held=new Set(),keys=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
-window.addEventListener('keydown',e=>{if(keys.includes(e.code)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();held.add(e.code);}});
-window.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',()=>held.clear());
-for(const b of document.querySelectorAll('[data-key]')){
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(b.dataset.key);};
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(b.dataset.key);
+function clearLabel() {
+  selected=null;
+  $('#place-note').hidden=true;
+  street?.emphasize(null);
 }
-let drag=null;
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
-canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
-canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.004;pitch=Math.max(-1.3,Math.min(1.35,pitch-(e.clientY-drag[1])*.0035));drag=[e.clientX,e.clientY];}};
-function allowed(x,z){return x>=-12&&x<=49&&z>=-25&&z<=51&&!(x>=-7.25&&x<=w+.25&&z<=.25&&z>=-15.1);}
-let stamp=0;
-renderer.setAnimationLoop(now=>{
- const dt=Math.min(.05,(now-stamp)/1000);stamp=now;
- const forward=Number(held.has('KeyW')||held.has('ArrowUp'))-Number(held.has('KeyS')||held.has('ArrowDown'));
- const right=Number(held.has('KeyD'))-Number(held.has('KeyA'));
- yaw+=1.6*dt*(Number(held.has('ArrowLeft'))-Number(held.has('ArrowRight')));
- const speed=dt*3.4/Math.max(1,Math.hypot(forward,right));
- const x=camera.position.x+speed*(-Math.sin(yaw)*forward+Math.cos(yaw)*right);
- const z=camera.position.z+speed*(-Math.cos(yaw)*forward-Math.sin(yaw)*right);
- if(allowed(x,camera.position.z))camera.position.x=x;if(allowed(camera.position.x,z))camera.position.z=z;
- camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera);
+function findPart(id) {
+  if (!street || !byId(id)) return;
+  street.locate(id);
+  showLabel(id);
+  const canvas=$('canvas');
+  canvas.focus({preventScroll:true});
+  canvas.scrollIntoView({block:'center'});
+}
+const catalogue=createCatalogue({onLocate:{available:()=>!!street,show:findPart}});
+$('#place-detail').onclick=()=>catalogue.detail(selected);
+$('#place-note .dismiss').onclick=()=>{clearLabel();$('canvas').focus({preventScroll:true});};
+window.addEventListener('keydown',e=>{
+  if (e.key==='Escape' && !$('#part-dialog').open) {clearLabel();$('#arrivals').open=false;}
 });
-const steel=new T.MeshStandardMaterial({color:0x34383a,roughness:.69,metalness:.30}),cube=new T.BoxGeometry();
-function fit(design){
- const d=validate(design), bars=[],cx=w*.765,el=4.04,W=d.width_m,P=d.projection_m,H=d.rail_height_m;
- const bar=(a,b,thickness,depth=thickness)=>{const A=vec(...a),B=vec(...b),delta=B.clone().sub(A),obj=new T.Object3D();obj.position.copy(A).lerp(B,.5);obj.quaternion.setFromUnitVectors(vec(0,1,0),delta.clone().normalize());obj.scale.set(thickness,delta.length(),depth);obj.updateMatrix();bars.push(obj.matrix);};
- for(const z of [P,.1])bar([cx-W/2,el,z],[cx+W/2,el,z],.085);
- for(const side of [-1,1]){
-  const x=cx+side*W/2;
-  bar([x,el,.085],[x,el,P],.08);bar([x,el+H,.07],[x,el+H,P],.055);
-  bar([x,el-.54,.04],[x,el-.03,P-.05],.061);
-  for(let i=0;i<=d.side_pickets;i++){let z=.07+(P-.07)*i/d.side_pickets;bar([x,el,z],[x,el+H,z],.028);}
- }
- bar([cx-W/2,el+H,P],[cx+W/2,el+H,P],.055);
- for(let i=0;i<=d.front_pickets;i++){let x=cx-W/2+W*i/d.front_pickets;bar([x,el,P],[x,el+H,P],.026);}
- for(let i=0;i<d.deck_bars;i++){let x=cx-W/2+W*(i+.5)/d.deck_bars;bar([x,el,.06],[x,el,P],.04);}
- if(part){scene.remove(part);part.dispose();}
- part=new T.InstancedMesh(cube,steel,bars.length);bars.forEach((mat,i)=>part.setMatrixAt(i,mat));scene.add(part);
+
+try {
+  street=createStreet({
+    onSelect:showLabel,onClear:clearLabel,
+    onActivate:id=>catalogue.detail(id),
+    onReady:()=>{if (!preview && !$('#status').dataset.catalogueError) $('#status').textContent='';},
+    onError:()=>{sceneProblem='Street model unavailable · Reload to retry';$('#status').textContent=sceneProblem;},
+  });
+} catch {
+  sceneProblem='3D unavailable · Explore the parts catalogue below';
+  $('#status').textContent=sceneProblem;
+  for (const button of document.querySelectorAll('[data-view]')) button.disabled=true;
 }
-async function json(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
-let loadingToken=0;
-async function start(){
- try{
- const gltf=await new T.GLTFLoader().loadAsync('assets/corner.glb');scene.add(gltf.scene);ready=true;
- const token=loadingToken;
- const id=new URLSearchParams(location.search).get('proposal');
- if(id){
-  if(!/^[1-9][0-9]{0,6}$/.test(id))throw Error('Invalid proposal');
-  const repo='https://api.github.com/repos/loopfunder/orchard-corner';
-  const pr=await json(repo+'/pulls/'+id);
-  if(pr.title!=='orchard-balcony'||!/^[0-9a-f]{40}$/.test(pr.head.sha)||pr.base.ref!=='main')throw Error('Wrong ticket');
-  const data=await json('https://raw.githubusercontent.com/loopfunder/orchard-corner/'+pr.head.sha+'/parts/orchard-balcony.json');
-  if(token!==loadingToken)return;fit(data);status.textContent='Balcony proposal · PR #'+id;return;
- }
- const data=await json('parts/catalog.json');if(token!==loadingToken)return;
- if(data.balcony){fit(data.balcony);status.textContent='Built corner · Balcony fitted';}else status.textContent='Starter corner · Balcony slot open';
- }catch(e){status.textContent=ready?'Corner loaded · Part unavailable':'Could not load the corner · Reload to retry';console.error(e);}
+
+// Bound remote previews while streaming, including servers that omit Content-Length.
+async function readLimited(response, limit) {
+  if (!response.ok) throw Error('Request returned HTTP '+response.status+'.');
+  if (Number(response.headers.get('content-length'))>limit) throw Error('File exceeds '+limit+' bytes.');
+  const reader=response.body.getReader(), chunks=[];
+  let length=0;
+  try {
+    for (;;) {
+      const {done,value}=await reader.read();
+      if (done) break;
+      length+=value.length;
+      if (length>limit) {
+        await reader.cancel();
+        throw Error('File exceeds '+limit+' bytes.');
+      }
+      chunks.push(value);
+    }
+  } finally {reader.releaseLock();}
+  const joined=new Uint8Array(length);
+  let offset=0;
+  for (const chunk of chunks) {joined.set(chunk,offset);offset+=chunk.length;}
+  return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(joined);
 }
-document.querySelector('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>4096)throw Error('File exceeds 4 KiB');const d=JSON.parse(await f.text());fit(d);loadingToken++;pose('balcony');status.textContent='Local balcony preview';}catch(err){status.textContent='Part rejected · '+err.message;}};
-start();
+
+async function showPreview(text,source,revision,expectedId) {
+  const design=parseStrictJson(text,{maxLength:4096,maxDepth:2});
+  const published=byId(design?.slot);
+  if (!published) throw Error('Choose a published slot from the catalogue.');
+  if (expectedId && design.slot!==expectedId) throw Error('Proposal and part name different tickets.');
+  const item=await previewItem(published,text);
+  if (revision!==previewRevision) return;
+  validateDesign(item,design);
+  if (!street) throw Error('The 3D viewer is unavailable on this device.');
+  const next={item,design};
+  street.sync(items,next,new Set());
+  preview=next;
+  $('#status').textContent=source+' · Unpublished';
+  $('#preview-label').textContent=source+' · '+item.title;
+  $('#preview-bar').hidden=false;
+  findPart(item.item_id);
+}
+function previewError(error) {
+  $('#preview-label').textContent='Preview unavailable · '+error.message;
+  $('#preview-bar').hidden=false;
+  $('#preview-bar').scrollIntoView({block:'nearest'});
+}
+function stopPreview() {
+  ++previewRevision;
+  preview=null;
+  $('#status').textContent=sceneProblem;
+  street?.sync(items,null,new Set());
+  clearLabel();
+  $('#preview-bar').hidden=true;
+}
+$('#end-preview').onclick=stopPreview;
+$('#file').onchange=async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  const revision=++previewRevision;
+  try {
+    if (file.size>4096) throw Error('File exceeds 4096 bytes.');
+    const data=await file.arrayBuffer();
+    if (revision!==previewRevision) return;
+    const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data);
+    await showPreview(text,'Local preview',revision);
+  } catch(error) {if (revision===previewRevision) previewError(error);}
+  finally {event.target.value='';}
+};
+
+async function proposal(id) {
+  const revision=++previewRevision;
+  try {
+    if (!/^[1-9][0-9]{0,6}$/.test(id)) throw Error('Invalid proposal number.');
+    const options={signal:AbortSignal.timeout(12_000),credentials:'omit'};
+    const response=await fetch('https://api.github.com/repos/loopfunder/orchard-corner/pulls/'+id,options);
+    const pr=JSON.parse(await readLimited(response,192*1024));
+    const item=byId(pr.title);
+    if (!item || !/^[0-9a-f]{40}$/.test(pr.head?.sha) || pr.base?.ref!=='main') throw Error('Proposal does not match a published ticket.');
+    const url='https://raw.githubusercontent.com/loopfunder/orchard-corner/'+pr.head.sha+'/'+item.slot_path;
+    const text=await readLimited(await fetch(url,options),4096);
+    if (revision!==previewRevision) return;
+    await showPreview(text,'Proposal #'+id,revision,item.item_id);
+  } catch(error) {if (revision===previewRevision) previewError(error);}
+}
+
+function update(nextItems, arrivals, initial) {
+  street?.sync(nextItems,preview,new Set(arrivals.map(i=>i.item_id)));
+  items=nextItems;
+  catalogue.update(items);
+  if (selected) {
+    const id=selected;
+    clearLabel();
+    showLabel(id);
+  }
+  if (arrivals.length) {
+    $('#arrival-message').textContent=arrivals.map(item=>'Arrived · '+item.title+' · '+credit(item)).join('  /  ');
+  }
+  const id=initial && new URLSearchParams(location.search).get('proposal');
+  if (id && previewRevision===0) void proposal(id);
+}
+
+const watcher=watchCatalogue({
+  onUpdate:update,
+  onFailure:({initial})=>{
+    $('#status').dataset.catalogueError='true';
+    $('#status').textContent=initial ? 'Catalogue unavailable · Retry in 20 seconds' : 'Update unavailable · Last catalogue shown';
+    if (initial) $('#catalogue-status').textContent='The catalogue could not load.';
+  },
+  onSuccess:()=>{
+    if (!$('#status').dataset.catalogueError) return;
+    delete $('#status').dataset.catalogueError;
+    $('#status').textContent=preview ? 'Unpublished preview' : sceneProblem;
+  },
+});
+
+$('#live').onclick=()=>{
+  live=!live;
+  $('#live').setAttribute('aria-pressed',String(live));
+  $('#live-text').textContent=live?'Live updates':'Paused';
+  watcher.setLive(live);
+};
+window.addEventListener('pagehide',event=>{
+  if (event.persisted) watcher.setLive(false);
+  else watcher.dispose();
+});
+window.addEventListener('pageshow',event=>{if (event.persisted) watcher.setLive(live);});

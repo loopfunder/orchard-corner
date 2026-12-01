@@ -1,0 +1,85 @@
+{
+  "item_id": "escape-drop-ladder",
+  "title": "Hang the low drop ladder",
+  "brief": "Hang the retractable ladder below the street edge of the south platform. The raised heel leaves a clear band of pavement above the shop awning. Mount at south-first-landing-lip (metres, Y up). Wall plate, paired stiles, stand-offs, lower heels and regularly spaced rungs. Use flat rung / rolled rung / deep rung and tune the dimensions in spec.ranges. Check escape-drop-ladder locally before submission.",
+  "acceptance": "Automatic standard check. Supply 9–13 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies). Maximum interval 0.29 m.",
+  "slot_path": "parts/escape-drop-ladder.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "ladder",
+    "anchor": {
+      "name": "south-first-landing-lip",
+      "at": [
+        8.30036,
+        4.004,
+        1.416
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.36,
+        0.48
+      ],
+      "height_m": [
+        2.27,
+        2.48
+      ],
+      "depth_m": [
+        0.14,
+        0.22
+      ],
+      "divisions": [
+        5,
+        13
+      ],
+      "gauge_m": [
+        0.021,
+        0.034
+      ]
+    },
+    "profiles": [
+      "flat rung",
+      "rolled rung",
+      "deep rung"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 9,
+      "max_spacing_m": 0.29
+    },
+    "spacing_axis": "height_m",
+    "envelope": {
+      "min": [
+        8.008,
+        1.444,
+        1.363
+      ],
+      "max": [
+        8.593,
+        4.022,
+        1.735
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Hang the retractable ladder below the street edge of the south platform. The raised heel leaves a clear band of pavement above the shop awning.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Check the rung pitch and clearance below the lowest stage."
+    },
+    "preview": "thumbs/slot-escape-drop-ladder.svg",
+    "needs": [
+      "Wall plate, paired stiles, stand-offs, lower heels and regularly spaced rungs.",
+      "At least 9 repeated divisions and 4 structural roles.",
+      "Keep the member interval at or below 0.29 m."
+    ]
+  }
+}

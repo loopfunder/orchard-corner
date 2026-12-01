@@ -1,0 +1,83 @@
+{
+  "item_id": "tree-pit",
+  "title": "Lay the iron tree grate",
+  "brief": "Frame the tree opening in the central pavement bay. Two removable iron leaves bridge the grate while leaving the middle open for the separately built trunk. Mount at tree-rim-street-seam (metres, Y up). A stone rim and cross bearers supporting two open grating leaves with a trunk aperture. Use square opening / recessed opening / wide opening and tune the dimensions in spec.ranges. Check tree-pit locally before submission.",
+  "acceptance": "Automatic starter check. Supply 7–13 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/tree-pit.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "pit",
+    "anchor": {
+      "name": "tree-rim-street-seam",
+      "at": [
+        12.204,
+        0.077,
+        1.9
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.9,
+        1.13
+      ],
+      "height_m": [
+        0.042,
+        0.07
+      ],
+      "depth_m": [
+        1.19,
+        1.27
+      ],
+      "divisions": [
+        3,
+        13
+      ],
+      "gauge_m": [
+        0.022,
+        0.038
+      ]
+    },
+    "profiles": [
+      "square opening",
+      "recessed opening",
+      "wide opening"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 7
+    },
+    "envelope": {
+      "min": [
+        11.583,
+        0.059,
+        1.843
+      ],
+      "max": [
+        12.826,
+        0.175,
+        3.226
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Frame the tree opening in the central pavement bay. Two removable iron leaves bridge the grate while leaving the middle open for the separately built trunk.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 6,
+      "model": "light",
+      "why": "Size the centre aperture around the separate tree socket."
+    },
+    "preview": "thumbs/slot-tree-pit.svg",
+    "needs": [
+      "A stone rim and cross bearers supporting two open grating leaves with a trunk aperture.",
+      "At least 7 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of tree-rim-street-seam."
+    ]
+  }
+}

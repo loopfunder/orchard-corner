@@ -1,0 +1,84 @@
+{
+  "item_id": "wall-standpipe",
+  "title": "Cast the two-way standpipe",
+  "brief": "Fit two capped fire-service outlets beside the southern display. Their angled brass shoulders project toward the pavement, with a short retaining chain under each cap. Mount at standpipe-wall-plate (metres, Y up). Wall plate and feed ending in a brass wye, two capped outlets and two drooping chains. Use short link / round link / long link and tune the dimensions in spec.ranges. Check wall-standpipe locally before submission.",
+  "acceptance": "Automatic standard check. Supply 5–9 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/wall-standpipe.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "standpipe",
+    "anchor": {
+      "name": "standpipe-wall-plate",
+      "at": [
+        0.34,
+        0.32,
+        0.085
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        0.37,
+        0.48
+      ],
+      "height_m": [
+        0.35,
+        0.49
+      ],
+      "depth_m": [
+        0.14,
+        0.23
+      ],
+      "divisions": [
+        3,
+        9
+      ],
+      "gauge_m": [
+        0.026,
+        0.041
+      ]
+    },
+    "profiles": [
+      "short link",
+      "round link",
+      "long link"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 5
+    },
+    "mount_reach_m": 0.135,
+    "envelope": {
+      "min": [
+        0.078,
+        0.294,
+        0.067
+      ],
+      "max": [
+        0.602,
+        0.733,
+        0.482
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Fit two capped fire-service outlets beside the southern display. Their angled brass shoulders project toward the pavement, with a short retaining chain under each cap.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Resolve the outlet spacing and keep the chain out of the masonry."
+    },
+    "preview": "thumbs/slot-wall-standpipe.svg",
+    "needs": [
+      "Wall plate and feed ending in a brass wye, two capped outlets and two drooping chains.",
+      "At least 5 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of standpipe-wall-plate."
+    ]
+  }
+}

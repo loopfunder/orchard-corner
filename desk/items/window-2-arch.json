@@ -1,0 +1,84 @@
+{
+  "item_id": "window-2-arch",
+  "title": "Turn the level 2 arched hood",
+  "brief": "Spring a masonry arch over the second Orchard window from the south, beside the second fire-escape landing. The keystone sits proud of a ring of individual stones, making this bay visible between the straighter window heads. Mount at south-spring-2 (metres, Y up). A pair of imposts, a jointed inner ring, projecting keystone and continuous outer hood. Use tight hood / raised hood / high hood and tune the dimensions in spec.ranges. Check window-2-arch locally before submission.",
+  "acceptance": "Automatic standard check. Supply 10–19 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/window-2-arch.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "arch",
+    "anchor": {
+      "name": "south-spring-2",
+      "at": [
+        2.42532,
+        9.21,
+        0.268
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.14,
+        1.2
+      ],
+      "height_m": [
+        0.31,
+        0.54
+      ],
+      "depth_m": [
+        0.065,
+        0.105
+      ],
+      "divisions": [
+        5,
+        19
+      ],
+      "gauge_m": [
+        0.03,
+        0.047
+      ]
+    },
+    "profiles": [
+      "tight hood",
+      "raised hood",
+      "high hood"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 10
+    },
+    "mount_reach_m": 0.034,
+    "envelope": {
+      "min": [
+        2.301,
+        9.145,
+        0.25
+      ],
+      "max": [
+        3.75,
+        9.866,
+        0.424
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Spring a masonry arch over the second Orchard window from the south, beside the second fire-escape landing. The keystone sits proud of a ring of individual stones, making this bay visible between the straighter window heads.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 11,
+      "model": "standard",
+      "why": "Resolve the chord spacing, keyed crown and relief in the front elevation."
+    },
+    "preview": "thumbs/slot-window-2-arch.svg",
+    "needs": [
+      "A pair of imposts, a jointed inner ring, projecting keystone and continuous outer hood.",
+      "At least 10 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of south-spring-2."
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "item_id": "escape-south-flight-2",
+  "title": "Join south stack landings 2 and 3",
+  "brief": "Run the middle iron flight up the street side of the south stack, from 7.10 m to 10.17 m. The upper shoe lands at the opposite end of the next grating so both stages remain readable. Mount at lower-shoe-south-2 (metres, Y up). Two rising stringers and handrails, newels, level treads with nosings and both landing lips. Use plain stringer / paired stay / close stay and tune the dimensions in spec.ranges. Check escape-south-flight-2 locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 12–19 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies). Maximum interval 0.29 m.",
+  "slot_path": "parts/escape-south-flight-2.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "stair",
+    "anchor": {
+      "name": "lower-shoe-south-2",
+      "at": [
+        6.10036,
+        7.1,
+        1.423
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        2.18,
+        2.22
+      ],
+      "height_m": [
+        3.056,
+        3.084
+      ],
+      "depth_m": [
+        0.46,
+        0.61
+      ],
+      "divisions": [
+        7,
+        19
+      ],
+      "gauge_m": [
+        0.028,
+        0.05
+      ]
+    },
+    "profiles": [
+      "plain stringer",
+      "paired stay",
+      "close stay"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 12,
+      "max_spacing_m": 0.29
+    },
+    "lower_apron_m": 0.052,
+    "upper_apron_m": 0.052,
+    "spacing_axis": "height_m",
+    "contacts": [
+      {
+        "name": "upper-shoe-south-3",
+        "at": [
+          8.30036,
+          10.17,
+          1.423
+        ],
+        "tolerance_m": 0.035
+      }
+    ],
+    "envelope": {
+      "min": [
+        5.882,
+        7.051,
+        1.405
+      ],
+      "max": [
+        8.539,
+        10.867,
+        2.136
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Run the middle iron flight up the street side of the south stack, from 7.10 m to 10.17 m. The upper shoe lands at the opposite end of the next grating so both stages remain readable.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 20,
+      "model": "heavy",
+      "why": "Fit both landings and test riser count against the neighbouring platforms."
+    },
+    "preview": "thumbs/slot-escape-south-flight-2.svg",
+    "needs": [
+      "Two rising stringers and handrails, newels, level treads with nosings and both landing lips.",
+      "At least 12 repeated divisions and 5 structural roles.",
+      "Keep the member interval at or below 0.29 m."
+    ]
+  }
+}

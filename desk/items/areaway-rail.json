@@ -1,0 +1,83 @@
+{
+  "item_id": "areaway-rail",
+  "title": "Guard the basement areaway",
+  "brief": "Guard the shallow basement opening beside the cellar hatch. The short line of spindles should keep the approach to the shop stoop open. Mount at areaway-footing (metres, Y up). A stone footing, top and intermediate rails, spaced spindles and periodic collars. Use low crossbar / mid crossbar / raised crossbar and tune the dimensions in spec.ranges. Check areaway-rail locally before submission.",
+  "acceptance": "Automatic starter check. Supply 6–10 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/areaway-rail.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "rail",
+    "anchor": {
+      "name": "areaway-footing",
+      "at": [
+        2.9,
+        0.075,
+        0.68
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.36,
+        1.57
+      ],
+      "height_m": [
+        0.55,
+        0.71
+      ],
+      "depth_m": [
+        0.12,
+        0.18
+      ],
+      "divisions": [
+        3,
+        10
+      ],
+      "gauge_m": [
+        0.023,
+        0.036
+      ]
+    },
+    "profiles": [
+      "low crossbar",
+      "mid crossbar",
+      "raised crossbar"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 6
+    },
+    "envelope": {
+      "min": [
+        2.097,
+        0.056,
+        0.661
+      ],
+      "max": [
+        3.703,
+        0.83,
+        0.878
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Guard the shallow basement opening beside the cellar hatch. The short line of spindles should keep the approach to the shop stoop open.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Judge spindle spacing against the short basement opening."
+    },
+    "preview": "thumbs/slot-areaway-rail.svg",
+    "needs": [
+      "A stone footing, top and intermediate rails, spaced spindles and periodic collars.",
+      "At least 6 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of areaway-footing."
+    ]
+  }
+}

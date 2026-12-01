@@ -1,0 +1,83 @@
+{
+  "item_id": "bicycle-rack",
+  "title": "Bend the bicycle hoops",
+  "brief": "Set a run of inverted-U hoops beside the lamp with two fixing lines parallel to Orchard. The rack leaves a clear route past the display windows. Mount at rack-inner-shoe-line (metres, Y up). Parallel base rails, bolted shoes and bent hoops with a distinct crown. Use low shoulder / mid shoulder / high shoulder and tune the dimensions in spec.ranges. Check bicycle-rack locally before submission.",
+  "acceptance": "Automatic standard check. Supply 3–6 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/bicycle-rack.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "rack",
+    "anchor": {
+      "name": "rack-inner-shoe-line",
+      "at": [
+        8.87,
+        0.075,
+        2.13
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.5,
+        1.94
+      ],
+      "height_m": [
+        0.68,
+        0.89
+      ],
+      "depth_m": [
+        0.59,
+        0.79
+      ],
+      "divisions": [
+        2,
+        6
+      ],
+      "gauge_m": [
+        0.026,
+        0.042
+      ]
+    },
+    "profiles": [
+      "low shoulder",
+      "mid shoulder",
+      "high shoulder"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 3
+    },
+    "envelope": {
+      "min": [
+        7.882,
+        0.056,
+        2.049
+      ],
+      "max": [
+        9.858,
+        1.004,
+        3.001
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Set a run of inverted-U hoops beside the lamp with two fixing lines parallel to Orchard. The rack leaves a clear route past the display windows.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Check the clear space between hoops and the foot fixing lines."
+    },
+    "preview": "thumbs/slot-bicycle-rack.svg",
+    "needs": [
+      "Parallel base rails, bolted shoes and bent hoops with a distinct crown.",
+      "At least 3 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of rack-inner-shoe-line."
+    ]
+  }
+}

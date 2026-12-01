@@ -1,0 +1,8 @@
+{
+  "name": "orchard-corner",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.mjs"
+  },
+  "engines": { "node": ">=22.18.0" }
+}

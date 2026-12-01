@@ -1,0 +1,11 @@
+{
+  "slot": "street-tree",
+  "anchor": "tree-root-collar",
+  "offset_m": [0, 0, 0],
+  "width_m": 1.6,
+  "height_m": 3.6,
+  "depth_m": 0.99,
+  "divisions": 13,
+  "gauge_m": 0.044,
+  "profile": "turning sprays"
+}

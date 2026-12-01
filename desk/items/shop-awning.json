@@ -1,0 +1,84 @@
+{
+  "item_id": "shop-awning",
+  "title": "Stretch the striped shop awning",
+  "brief": "Stretch a short retractable cloth canopy above the central display, between the two escape stacks. Show the change of plane from the sloping gores to the hanging valance. Mount at centre-awning-wall-rail (metres, Y up). Wall rail and stays carrying sloping cloth gores, a roller and hanging valance. Use broad stripe / reverse stripe / pinstripe and tune the dimensions in spec.ranges. Check shop-awning locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 9–17 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-awning.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "awning",
+    "anchor": {
+      "name": "centre-awning-wall-rail",
+      "at": [
+        11.27,
+        3.4,
+        0.19
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        3.28,
+        3.9
+      ],
+      "height_m": [
+        0.2,
+        0.34
+      ],
+      "depth_m": [
+        0.72,
+        1.03
+      ],
+      "divisions": [
+        4,
+        17
+      ],
+      "gauge_m": [
+        0.024,
+        0.045
+      ]
+    },
+    "profiles": [
+      "broad stripe",
+      "reverse stripe",
+      "pinstripe"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 9
+    },
+    "mount_reach_m": 0.125,
+    "envelope": {
+      "min": [
+        9.301,
+        2.748,
+        0.172
+      ],
+      "max": [
+        13.239,
+        3.463,
+        1.402
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Stretch a short retractable cloth canopy above the central display, between the two escape stacks. Show the change of plane from the sloping gores to the hanging valance.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 18,
+      "model": "heavy",
+      "why": "Balance panel rhythm, fall and projection above the pavement."
+    },
+    "preview": "thumbs/slot-shop-awning.svg",
+    "needs": [
+      "Wall rail and stays carrying sloping cloth gores, a roller and hanging valance.",
+      "At least 9 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of centre-awning-wall-rail."
+    ]
+  }
+}

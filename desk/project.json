@@ -1,1 +1,330 @@
-{"slug":"orchard-corner","check_name":"desk-check","desk_bot_id":363262555,"licence":"Apache-2.0 (code), CC BY 4.0 (model and parts)","slots":[{"pattern":"^parts/(?<item>orchard-balcony)\\.json$","item_id":"{item}","max_bytes":4096,"description":"Lower right-hand Orchard fire escape balcony"}],"protected":[".github/**","tools/**","desk/**","viewer/**","assets/**","tests/**","vendor/**","index.html","LICENSE","README.md"]}
+{
+  "slug": "orchard-corner",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "licence": "Apache-2.0 (code), CC BY 4.0 (model and parts)",
+  "slots": [
+    {
+      "pattern": "^parts/(?<item>escape-south-deck-1)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the south stack balcony · level 1"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-flight-1)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join south stack landings 1 and 2"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-deck-2)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the south stack balcony · level 2"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-flight-2)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join south stack landings 2 and 3"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-deck-3)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the south stack balcony · level 3"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-flight-3)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join south stack landings 3 and 4"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-south-deck-4)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the south stack balcony · level 4"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-flight-1)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join stack nearest Delancey landings 1 and 2"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-deck-2)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the stack nearest Delancey balcony · level 2"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-flight-2)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join stack nearest Delancey landings 2 and 3"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-deck-3)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the stack nearest Delancey balcony · level 3"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-flight-3)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Join stack nearest Delancey landings 3 and 4"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-corner-deck-4)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the stack nearest Delancey balcony · level 4"
+    },
+    {
+      "pattern": "^parts/(?<item>escape-drop-ladder)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Hang the low drop ladder"
+    },
+    {
+      "pattern": "^parts/(?<item>cornice-brackets)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Set the cornice modillions"
+    },
+    {
+      "pattern": "^parts/(?<item>cornice-dentils)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Cut the dentil course"
+    },
+    {
+      "pattern": "^parts/(?<item>window-1-lintel)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Dress the level 1 lintel"
+    },
+    {
+      "pattern": "^parts/(?<item>window-1-sill)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Project the level 1 sill"
+    },
+    {
+      "pattern": "^parts/(?<item>window-1-arch)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Turn the level 1 arched hood"
+    },
+    {
+      "pattern": "^parts/(?<item>window-2-lintel)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Dress the level 2 lintel"
+    },
+    {
+      "pattern": "^parts/(?<item>window-2-sill)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Project the level 2 sill"
+    },
+    {
+      "pattern": "^parts/(?<item>window-2-arch)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Turn the level 2 arched hood"
+    },
+    {
+      "pattern": "^parts/(?<item>window-3-lintel)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Dress the level 3 lintel"
+    },
+    {
+      "pattern": "^parts/(?<item>window-3-sill)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Project the level 3 sill"
+    },
+    {
+      "pattern": "^parts/(?<item>window-3-arch)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Turn the level 3 arched hood"
+    },
+    {
+      "pattern": "^parts/(?<item>window-4-lintel)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Dress the level 4 lintel"
+    },
+    {
+      "pattern": "^parts/(?<item>window-4-sill)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Project the level 4 sill"
+    },
+    {
+      "pattern": "^parts/(?<item>window-4-arch)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Turn the level 4 arched hood"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-south-bay)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Frame the south display bay"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-centre-bay)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Frame the centre display bay"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-corner-bay)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Frame the corner display bay"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-door)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Hang the recessed shop door"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-transom)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Glaze the entrance transom"
+    },
+    {
+      "pattern": "^parts/(?<item>shop-awning)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Stretch the striped shop awning"
+    },
+    {
+      "pattern": "^parts/(?<item>entry-stoop)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Set the entrance stoop"
+    },
+    {
+      "pattern": "^parts/(?<item>cellar-leaves)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Fit the paired cellar leaves"
+    },
+    {
+      "pattern": "^parts/(?<item>areaway-rail)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Guard the basement areaway"
+    },
+    {
+      "pattern": "^parts/(?<item>street-lamp)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Raise the crook-arm lamp"
+    },
+    {
+      "pattern": "^parts/(?<item>corner-hydrant)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Install the corner hydrant"
+    },
+    {
+      "pattern": "^parts/(?<item>tree-pit)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Lay the iron tree grate"
+    },
+    {
+      "pattern": "^parts/(?<item>street-tree)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Branch the Orchard street tree"
+    },
+    {
+      "pattern": "^parts/(?<item>bicycle-rack)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Bend the bicycle hoops"
+    },
+    {
+      "pattern": "^parts/(?<item>wall-standpipe)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Cast the two-way standpipe"
+    },
+    {
+      "pattern": "^parts/(?<item>street-mailbox)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Form the hooded mailbox"
+    },
+    {
+      "pattern": "^parts/(?<item>corner-bollards)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Set the kerb bollards"
+    },
+    {
+      "pattern": "^parts/(?<item>orchard-kerb)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Joint the Orchard granite kerb"
+    },
+    {
+      "pattern": "^parts/(?<item>orchard-crosswalk)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Stripe the Orchard crossing"
+    },
+    {
+      "pattern": "^parts/(?<item>neighbour-shop-bays)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Refit the neighbouring shop bays"
+    },
+    {
+      "pattern": "^parts/(?<item>neighbour-narrow-front)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Glaze the narrow-front tenement"
+    },
+    {
+      "pattern": "^parts/(?<item>neighbour-end-front)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Build the end-of-block bays"
+    },
+    {
+      "pattern": "^parts/(?<item>orchard-balcony)\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "Build the lower fire-escape balcony at 103 Orchard"
+    }
+  ],
+  "protected": [
+    ".github/**",
+    "tools/**",
+    "desk/**",
+    "viewer/**",
+    "assets/**",
+    "tests/**",
+    "vendor/**",
+    "index.html",
+    "LICENSE",
+    "README.md",
+    "docs/**",
+    "thumbs/**",
+    "witnesses/**",
+    "package.json"
+  ]
+}

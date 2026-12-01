@@ -1,0 +1,83 @@
+{
+  "item_id": "cellar-leaves",
+  "title": "Fit the paired cellar leaves",
+  "brief": "Lay a pair of sloping access leaves at the southern end of the shop. Their hinge line meets the wall while the pulls and battens face the sidewalk. Mount at cellar-sill-centre (metres, Y up). Two sloping leaves with transverse battens, outer hinges and paired centre pulls. Use strap pull / wide pull / heavy pull and tune the dimensions in spec.ranges. Check cellar-leaves locally before submission.",
+  "acceptance": "Automatic starter check. Supply 4–8 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/cellar-leaves.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "cellar",
+    "anchor": {
+      "name": "cellar-sill-centre",
+      "at": [
+        1.27,
+        0.08,
+        0.27
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.34,
+        1.57
+      ],
+      "height_m": [
+        0.14,
+        0.27
+      ],
+      "depth_m": [
+        0.76,
+        1.02
+      ],
+      "divisions": [
+        2,
+        8
+      ],
+      "gauge_m": [
+        0.017,
+        0.033
+      ]
+    },
+    "profiles": [
+      "strap pull",
+      "wide pull",
+      "heavy pull"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 4
+    },
+    "envelope": {
+      "min": [
+        0.466,
+        0.061,
+        0.202
+      ],
+      "max": [
+        2.073,
+        0.428,
+        1.314
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Lay a pair of sloping access leaves at the southern end of the shop. Their hinge line meets the wall while the pulls and battens face the sidewalk.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Set an even fall and retain clearance to the first row of paving."
+    },
+    "preview": "thumbs/slot-cellar-leaves.svg",
+    "needs": [
+      "Two sloping leaves with transverse battens, outer hinges and paired centre pulls.",
+      "At least 4 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of cellar-sill-centre."
+    ]
+  }
+}

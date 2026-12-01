@@ -1,0 +1,83 @@
+{
+  "item_id": "corner-bollards",
+  "title": "Set the kerb bollards",
+  "brief": "Mark the approach to the corner with a line of collared posts. Leave the last stretch before the hydrant and crossing clear. Mount at first-bollard-socket (metres, Y up). Repeated flush sockets, upright shafts, raised collars and caps. Use low band / middle band / high band and tune the dimensions in spec.ranges. Check corner-bollards locally before submission.",
+  "acceptance": "Automatic starter check. Supply 3–7 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/corner-bollards.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "bollards",
+    "anchor": {
+      "name": "first-bollard-socket",
+      "at": [
+        15.04,
+        0.075,
+        2.87
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        2.27,
+        2.55
+      ],
+      "height_m": [
+        0.58,
+        0.8
+      ],
+      "depth_m": [
+        0.16,
+        0.23
+      ],
+      "divisions": [
+        2,
+        7
+      ],
+      "gauge_m": [
+        0.019,
+        0.031
+      ]
+    },
+    "profiles": [
+      "low band",
+      "middle band",
+      "high band"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 3
+    },
+    "envelope": {
+      "min": [
+        14.906,
+        0.057,
+        2.737
+      ],
+      "max": [
+        17.723,
+        0.893,
+        3.003
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Mark the approach to the corner with a line of collared posts. Leave the last stretch before the hydrant and crossing clear.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Place the bollards in an even line along the kerb return."
+    },
+    "preview": "thumbs/slot-corner-bollards.svg",
+    "needs": [
+      "Repeated flush sockets, upright shafts, raised collars and caps.",
+      "At least 3 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of first-bollard-socket."
+    ]
+  }
+}

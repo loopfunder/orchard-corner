@@ -1,0 +1,83 @@
+{
+  "item_id": "orchard-crosswalk",
+  "title": "Stripe the Orchard crossing",
+  "brief": "Paint the crossing that continues the Delancey sidewalk across Orchard. Repeat the stripes out from the kerb and break the paint at the two pavement joints. Mount at crossing-first-stripe (metres, Y up). An aligned run of stripes, each split at two narrow pavement joints. Use narrow paint / middle paint / wide paint and tune the dimensions in spec.ranges. Check orchard-crosswalk locally before submission.",
+  "acceptance": "Automatic starter check. Supply 7–12 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/orchard-crosswalk.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "crosswalk",
+    "anchor": {
+      "name": "crossing-first-stripe",
+      "at": [
+        22.04,
+        -0.079,
+        4.17
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        2.85,
+        3.12
+      ],
+      "height_m": [
+        0.007,
+        0.013
+      ],
+      "depth_m": [
+        7.05,
+        7.88
+      ],
+      "divisions": [
+        4,
+        12
+      ],
+      "gauge_m": [
+        0.016,
+        0.037
+      ]
+    },
+    "profiles": [
+      "narrow paint",
+      "middle paint",
+      "wide paint"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 7
+    },
+    "envelope": {
+      "min": [
+        20.47,
+        -0.098,
+        3.843
+      ],
+      "max": [
+        23.61,
+        -0.048,
+        12.377
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Paint the crossing that continues the Delancey sidewalk across Orchard. Repeat the stripes out from the kerb and break the paint at the two pavement joints.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 6,
+      "model": "light",
+      "why": "Size the stripe rhythm to the roadway and leave the joints visible."
+    },
+    "preview": "thumbs/slot-orchard-crosswalk.svg",
+    "needs": [
+      "An aligned run of stripes, each split at two narrow pavement joints.",
+      "At least 7 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of crossing-first-stripe."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "item_id": "neighbour-shop-bays",
+  "title": "Refit the neighbouring shop bays",
+  "brief": "Divide the ground-floor shop of the existing south neighbour under its old sash windows. The stall riser and taller panes give this shop its own frontage rhythm. Mount at neighbour-shop-sole (metres, Y up). A plinth, head, mullions, crossbars and kickplates framing individual panes. Use low rail / middle rail / high rail and tune the dimensions in spec.ranges. Check neighbour-shop-bays locally before submission.",
+  "acceptance": "Automatic standard check. Supply 4–9 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/neighbour-shop-bays.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "storefront",
+    "anchor": {
+      "name": "neighbour-shop-sole",
+      "at": [
+        -3.39,
+        0.08,
+        0.012
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        6.22,
+        6.51
+      ],
+      "height_m": [
+        2.8,
+        3.03
+      ],
+      "depth_m": [
+        0.14,
+        0.22
+      ],
+      "divisions": [
+        2,
+        9
+      ],
+      "gauge_m": [
+        0.053,
+        0.083
+      ]
+    },
+    "profiles": [
+      "low rail",
+      "middle rail",
+      "high rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 4
+    },
+    "envelope": {
+      "min": [
+        -6.663,
+        0.062,
+        -0.007
+      ],
+      "max": [
+        -0.116,
+        3.128,
+        0.25
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Divide the ground-floor shop of the existing south neighbour under its old sash windows. The stall riser and taller panes give this shop its own frontage rhythm.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Set a coherent display rhythm between the two fixed shop boundaries."
+    },
+    "preview": "thumbs/slot-neighbour-shop-bays.svg",
+    "needs": [
+      "A plinth, head, mullions, crossbars and kickplates framing individual panes.",
+      "At least 4 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of neighbour-shop-sole."
+    ]
+  }
+}

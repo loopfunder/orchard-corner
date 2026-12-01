@@ -1,0 +1,85 @@
+{
+  "item_id": "escape-south-deck-1",
+  "title": "Fit the south stack balcony · level 1",
+  "brief": "Build the platform immediately above the shop in the south run. It establishes the level at which the upper flights meet the low drop ladder. Mount at back-tie-south-1 (metres, Y up). Open platform grating, an outer handrail interrupted at the two flight landings, returns and diagonal braces. Use low knee rail / middle knee rail / raised knee rail and tune the dimensions in spec.ranges. Check escape-south-deck-1 locally before submission.",
+  "acceptance": "Automatic standard check. Supply 17–28 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies). Maximum interval 0.23 m.",
+  "slot_path": "parts/escape-south-deck-1.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "balcony",
+    "anchor": {
+      "name": "back-tie-south-1",
+      "at": [
+        7.20036,
+        4.04,
+        0.023
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        3.47,
+        3.74
+      ],
+      "height_m": [
+        0.86,
+        1.02
+      ],
+      "depth_m": [
+        0.85,
+        1
+      ],
+      "divisions": [
+        8,
+        28
+      ],
+      "gauge_m": [
+        0.022,
+        0.04
+      ]
+    },
+    "profiles": [
+      "low knee rail",
+      "middle knee rail",
+      "raised knee rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 17,
+      "max_spacing_m": 0.23
+    },
+    "spacing_axis": "width_m",
+    "envelope": {
+      "min": [
+        5.272,
+        3.521,
+        0.005
+      ],
+      "max": [
+        9.129,
+        5.113,
+        1.441
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Build the platform immediately above the shop in the south run. It establishes the level at which the upper flights meet the low drop ladder.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 12,
+      "model": "standard",
+      "why": "Balance the bay width, picket interval and landings at walking distance."
+    },
+    "preview": "thumbs/slot-escape-south-deck-1.svg",
+    "needs": [
+      "Open platform grating, an outer handrail interrupted at the two flight landings, returns and diagonal braces.",
+      "At least 17 repeated divisions and 4 structural roles.",
+      "Keep the member interval at or below 0.23 m."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "item_id": "shop-centre-bay",
+  "title": "Frame the centre display bay",
+  "brief": "Span the long central display directly under the two central sashes. Break its glazing into smaller shop windows that still show a continuous band from across Orchard. Mount at centre-shop-sill (metres, Y up). A plinth, head, mullions, crossbars and kickplates framing individual panes. Use low rail / middle rail / high rail and tune the dimensions in spec.ranges. Check shop-centre-bay locally before submission.",
+  "acceptance": "Automatic standard check. Supply 6–12 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-centre-bay.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "storefront",
+    "anchor": {
+      "name": "centre-shop-sill",
+      "at": [
+        9.55,
+        0.41,
+        0.01
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        7.7,
+        7.96
+      ],
+      "height_m": [
+        2.6,
+        2.69
+      ],
+      "depth_m": [
+        0.12,
+        0.2
+      ],
+      "divisions": [
+        3,
+        12
+      ],
+      "gauge_m": [
+        0.045,
+        0.085
+      ]
+    },
+    "profiles": [
+      "low rail",
+      "middle rail",
+      "high rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 6
+    },
+    "envelope": {
+      "min": [
+        5.552,
+        0.391,
+        -0.009
+      ],
+      "max": [
+        13.549,
+        3.118,
+        0.228
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Span the long central display directly under the two central sashes. Break its glazing into smaller shop windows that still show a continuous band from across Orchard.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Set a coherent display rhythm between the two fixed shop boundaries."
+    },
+    "preview": "thumbs/slot-shop-centre-bay.svg",
+    "needs": [
+      "A plinth, head, mullions, crossbars and kickplates framing individual panes.",
+      "At least 6 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of centre-shop-sill."
+    ]
+  }
+}

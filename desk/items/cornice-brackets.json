@@ -1,0 +1,84 @@
+{
+  "item_id": "cornice-brackets",
+  "title": "Set the cornice modillions",
+  "brief": "Carry the projecting graphite crown on a sequence of short diagonal modillions. The deep capitals catch a line of light above the fourth-floor windows. Mount at fascia-lower-carrier (metres, Y up). A backing fillet carrying repeated wall plates, heels, diagonal haunches and capitals. Use low heel / middle heel / high heel and tune the dimensions in spec.ranges. Check cornice-brackets locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 24–39 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/cornice-brackets.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "brackets",
+    "anchor": {
+      "name": "fascia-lower-carrier",
+      "at": [
+        10.17,
+        16,
+        0.0225
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        19.9,
+        20.18
+      ],
+      "height_m": [
+        0.25,
+        0.32
+      ],
+      "depth_m": [
+        0.22,
+        0.34
+      ],
+      "divisions": [
+        11,
+        39
+      ],
+      "gauge_m": [
+        0.03,
+        0.048
+      ]
+    },
+    "profiles": [
+      "low heel",
+      "middle heel",
+      "high heel"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 24
+    },
+    "mount_reach_m": 0.2075,
+    "envelope": {
+      "min": [
+        0.057,
+        15.958,
+        0.004
+      ],
+      "max": [
+        20.283,
+        16.396,
+        0.597
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Carry the projecting graphite crown on a sequence of short diagonal modillions. The deep capitals catch a line of light above the fourth-floor windows.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 19,
+      "model": "heavy",
+      "why": "Judge how a repeated support reads from street level."
+    },
+    "preview": "thumbs/slot-cornice-brackets.svg",
+    "needs": [
+      "A backing fillet carrying repeated wall plates, heels, diagonal haunches and capitals.",
+      "At least 24 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of fascia-lower-carrier."
+    ]
+  }
+}

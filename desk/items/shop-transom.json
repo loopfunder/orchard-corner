@@ -1,0 +1,83 @@
+{
+  "item_id": "shop-transom",
+  "title": "Glaze the entrance transom",
+  "brief": "Fill the small band directly above the Orchard door with leaded glass. The upper rail ends below the surviving fascia and relates the doorway to the adjacent shop windows. Mount at shop-transom-bottom (metres, Y up). Top and bottom rails, divided glazing, muntins and alternating leaded diagonals. Use left lead / right lead / alternate lead and tune the dimensions in spec.ranges. Check shop-transom locally before submission.",
+  "acceptance": "Automatic starter check. Supply 4–8 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-transom.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "transom",
+    "anchor": {
+      "name": "shop-transom-bottom",
+      "at": [
+        4.73,
+        2.6,
+        0.035
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.16,
+        1.32
+      ],
+      "height_m": [
+        0.36,
+        0.46
+      ],
+      "depth_m": [
+        0.07,
+        0.12
+      ],
+      "divisions": [
+        2,
+        8
+      ],
+      "gauge_m": [
+        0.023,
+        0.038
+      ]
+    },
+    "profiles": [
+      "left lead",
+      "right lead",
+      "alternate lead"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 4
+    },
+    "envelope": {
+      "min": [
+        4.052,
+        2.582,
+        0.017
+      ],
+      "max": [
+        5.408,
+        3.079,
+        0.173
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Fill the small band directly above the Orchard door with leaded glass. The upper rail ends below the surviving fascia and relates the doorway to the adjacent shop windows.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Size the small panes against the entrance below."
+    },
+    "preview": "thumbs/slot-shop-transom.svg",
+    "needs": [
+      "Top and bottom rails, divided glazing, muntins and alternating leaded diagonals.",
+      "At least 4 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of shop-transom-bottom."
+    ]
+  }
+}

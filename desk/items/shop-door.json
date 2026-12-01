@@ -1,0 +1,83 @@
+{
+  "item_id": "shop-door",
+  "title": "Hang the recessed shop door",
+  "brief": "Hang the entrance leaf in the narrow break between the south display and the centre run. The glazed upper leaf, brass pull and reeded kickplate identify the entrance without lettering. Mount at shop-door-threshold (metres, Y up). An entry threshold, paired jambs, glazed leaf, reeded kickplate, head and pull. Use low meeting rail / mid meeting rail / raised meeting rail and tune the dimensions in spec.ranges. Check shop-door locally before submission.",
+  "acceptance": "Automatic standard check. Supply 5–10 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-door.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "door",
+    "anchor": {
+      "name": "shop-door-threshold",
+      "at": [
+        4.73,
+        0.4,
+        0.001
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.16,
+        1.32
+      ],
+      "height_m": [
+        2.05,
+        2.14
+      ],
+      "depth_m": [
+        0.085,
+        0.135
+      ],
+      "divisions": [
+        3,
+        10
+      ],
+      "gauge_m": [
+        0.046,
+        0.07
+      ]
+    },
+    "profiles": [
+      "low meeting rail",
+      "mid meeting rail",
+      "raised meeting rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 5
+    },
+    "envelope": {
+      "min": [
+        4.052,
+        0.381,
+        -0.017
+      ],
+      "max": [
+        5.408,
+        2.618,
+        0.175
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Hang the entrance leaf in the narrow break between the south display and the centre run. The glazed upper leaf, brass pull and reeded kickplate identify the entrance without lettering.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 9,
+      "model": "standard",
+      "why": "Fit readable hardware without swallowing the narrow opening."
+    },
+    "preview": "thumbs/slot-shop-door.svg",
+    "needs": [
+      "An entry threshold, paired jambs, glazed leaf, reeded kickplate, head and pull.",
+      "At least 5 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of shop-door-threshold."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "item_id": "entry-stoop",
+  "title": "Set the entrance stoop",
+  "brief": "Bridge the shallow rise from the Orchard paving to the raised shop threshold. Narrow iron handrails flank stone goings sized for the short approach. Mount at entry-step-back (metres, Y up). Stepped risers and overhanging treads between paired posts and sloping handrails. Use light rail / medium rail / heavy rail and tune the dimensions in spec.ranges. Check entry-stoop locally before submission.",
+  "acceptance": "Automatic standard check. Supply 3–5 divisions, 12–144 structural members and 4 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.016 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/entry-stoop.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "family": "stoop",
+    "anchor": {
+      "name": "entry-step-back",
+      "at": [
+        4.73,
+        0.075,
+        0.174
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.12,
+        1.38
+      ],
+      "height_m": [
+        0.3,
+        0.329
+      ],
+      "depth_m": [
+        0.77,
+        1.04
+      ],
+      "divisions": [
+        2,
+        5
+      ],
+      "gauge_m": [
+        0.024,
+        0.039
+      ]
+    },
+    "profiles": [
+      "light rail",
+      "medium rail",
+      "heavy rail"
+    ],
+    "limits": {
+      "min_members": 12,
+      "max_members": 144,
+      "min_roles": 4,
+      "min_distance": 0.016,
+      "min_divisions": 3
+    },
+    "envelope": {
+      "min": [
+        4.002,
+        0.056,
+        0.136
+      ],
+      "max": [
+        5.458,
+        0.969,
+        1.256
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Bridge the shallow rise from the Orchard paving to the raised shop threshold. Narrow iron handrails flank stone goings sized for the short approach.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 11,
+      "model": "standard",
+      "why": "Match the step run to the height of the entrance threshold."
+    },
+    "preview": "thumbs/slot-entry-stoop.svg",
+    "needs": [
+      "Stepped risers and overhanging treads between paired posts and sloping handrails.",
+      "At least 3 repeated divisions and 4 structural roles.",
+      "Keep the fixing within 10 mm of entry-step-back."
+    ]
+  }
+}

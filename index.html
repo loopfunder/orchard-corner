@@ -1,7 +1,64 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#26312e"><title>103 Orchard Street · LoopFunder</title><link rel="stylesheet" href="viewer/style.css"></head>
-<body><header><div><span class="kicker">LOOPFUNDER / NEW YORK</span><h1>103 Orchard Street</h1></div><a href="https://loopfunder.com/help-build/orchard-corner">Project desk ↗</a></header>
-<main><section class="street" aria-label="Interactive street"><canvas tabindex="0" aria-label="Walkable Orchard Street. Drag to look, W A S D to walk, arrow keys to turn or move."></canvas>
-<div class="badge" id="status" aria-live="polite">Loading the corner…</div>
-<div class="pad" aria-label="Walking controls"><button data-key="KeyW" aria-label="Walk forward">↑</button><div><button data-key="KeyA" aria-label="Step left">←</button><button data-key="KeyS" aria-label="Walk backward">↓</button><button data-key="KeyD" aria-label="Step right">→</button></div></div></section>
-<footer><div><nav aria-label="Viewpoints"><button data-view="corner">Street corner</button><button data-view="balcony">Balcony</button><button data-view="delancey">Delancey</button></nav><small>Drag to look · WASD or arrows to walk · Touch arrows to move</small></div><div class="links"><label class="file">Preview a part<input type="file" accept=".json,application/json" id="file"></label><a href="assets/starter.blend" download>Blender source ↓</a><a href="https://www.perkinseastman.com/projects/tenement-museum/" target="_blank" rel="noopener">Reference ↗</a></div></footer></main>
-<script type="module" src="viewer/walk.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Orchard &amp; Delancey · A walkable block</title>
+  <link rel="stylesheet" href="viewer/style.css">
+</head>
+<body>
+  <a class="skip" href="#catalogue">Skip to the parts catalogue</a>
+  <header class="mast frame">
+    <div><p class="location">Lower East Side <span>/</span> New York</p><h1>Orchard <i>&amp;</i> Delancey</h1></div>
+    <a class="desk-link" href="https://loopfunder.com/help-build/orchard-corner">Project desk <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="frame">
+    <section class="progress" aria-label="Block progress">
+      <div class="tally"><b id="built-count">–</b> built <span class="divider"></span> <b id="open-count">–</b> open <progress id="completion" aria-label="Pieces built" max="1" value="0"></progress></div>
+      <details id="arrivals" aria-label="Recent arrivals"><summary>Recent arrivals</summary><ol id="arrivals-list"></ol></details>
+      <button type="button" id="live" aria-pressed="true" title="Pause or resume catalogue updates every 20 seconds"><span class="lamp"></span><span id="live-text">Live updates</span></button>
+    </section>
+    <section class="street" aria-label="Interactive street model">
+      <canvas tabindex="0" aria-label="Orchard Street model. Drag to look. Use WASD or arrow keys to walk. Tab to inspect open parts."></canvas>
+      <div id="hotspots" aria-label="Parts on the street"></div>
+      <div id="place-note" hidden>
+        <button class="dismiss" aria-label="Close street label" type="button">×</button>
+        <p id="place-meta" class="meta"></p><b id="place-title"></b>
+        <div class="note-actions"><button id="place-detail" type="button">Part details</button><a id="place-desk" href="https://loopfunder.com/help-build/orchard-corner">Project desk ↗</a></div>
+      </div>
+      <div class="scene-badge"><span id="camera-name">Block overview</span><span id="status" role="status">Loading the street…</span></div>
+      <div class="pad" aria-label="Walking controls" hidden>
+        <button data-key="KeyW" type="button" aria-label="Walk forward">↑</button>
+        <div><button data-key="KeyA" type="button" aria-label="Step left">←</button><button data-key="KeyS" type="button" aria-label="Walk backward">↓</button><button data-key="KeyD" type="button" aria-label="Step right">→</button></div>
+      </div>
+    </section>
+    <div class="controls">
+      <nav aria-label="Street viewpoints"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="corner" aria-pressed="false">Street corner</button><button data-view="balcony" aria-pressed="false">Balcony</button><button data-view="delancey" aria-pressed="false">Delancey</button></nav>
+      <span class="walking-help">Select an outline to inspect · Drag to look<span class="key-hint"> · WASD or arrows to walk</span></span>
+    </div>
+    <div id="arrival-message" role="status" aria-live="polite"></div>
+    <div id="preview-bar" hidden><span id="preview-label"></span><button type="button" id="end-preview">Return to published street</button></div>
+    <section id="catalogue" tabindex="-1">
+      <div class="section-head"><h2>Parts catalogue</h2>
+        <div class="filters" role="group" aria-label="Filter parts">
+          <button data-filter="all" aria-pressed="true">All parts</button><button data-filter="open" aria-pressed="false">Open</button><button data-filter="built" aria-pressed="false">Built</button>
+        </div>
+      </div>
+      <div id="cards"></div><p id="catalogue-status" role="status">Loading parts…</p>
+    </section>
+  </main>
+  <footer class="frame"><span>103 Orchard Street · Manhattan</span><div class="footer-links">
+    <label class="file">Preview a part<input id="file" type="file" accept=".json,application/json"></label>
+    <a href="assets/starter.blend" download>Blender source ↓</a>
+    <a href="https://www.perkinseastman.com/projects/tenement-museum/">Reference ↗</a>
+  </div></footer>
+  <dialog id="part-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><p class="location" id="dialog-status"></p><button id="dialog-close" aria-label="Close part details" type="button">×</button></div>
+    <div class="dialog-body"><img id="dialog-image" alt=""><div><p class="meta" id="dialog-meta"></p><h2 id="dialog-title"></h2><p id="dialog-summary"></p></div></div>
+    <div class="detail-columns"><section><h3 id="facts-title"></h3><dl id="dialog-facts"></dl></section><section><h3>What it needs</h3><ul id="dialog-needs"></ul></section></div>
+    <div class="dialog-actions"><button type="button" id="locate">Find on the street</button><a id="contribute" href="https://loopfunder.com/help-build/orchard-corner">Add this piece with your own agent ↗</a></div>
+  </dialog>
+  <script type="module" src="viewer/walk.mjs"></script>
+</body>
+</html>

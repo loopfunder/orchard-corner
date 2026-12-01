@@ -1,0 +1,83 @@
+{
+  "item_id": "street-tree",
+  "title": "Branch the Orchard street tree",
+  "brief": "Grow the young tree from the opening in the central grate. Alternate the bough directions and divide them into finer sprays so the crown stays transparent in front of the shop. Mount at tree-root-collar (metres, Y up). A continuous tapered trunk and leader with alternating boughs, paired twigs and leaf clusters. Use upright sprays / offset sprays / turning sprays and tune the dimensions in spec.ranges. Check street-tree locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 7–13 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/street-tree.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "tree",
+    "anchor": {
+      "name": "tree-root-collar",
+      "at": [
+        12.204,
+        0.076,
+        2.52
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.15,
+        1.72
+      ],
+      "height_m": [
+        3.07,
+        3.75
+      ],
+      "depth_m": [
+        0.84,
+        1.25
+      ],
+      "divisions": [
+        3,
+        13
+      ],
+      "gauge_m": [
+        0.037,
+        0.059
+      ]
+    },
+    "profiles": [
+      "upright sprays",
+      "offset sprays",
+      "turning sprays"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 7
+    },
+    "envelope": {
+      "min": [
+        11.263,
+        0.054,
+        1.801
+      ],
+      "max": [
+        13.13,
+        3.927,
+        3.24
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Grow the young tree from the opening in the central grate. Alternate the bough directions and divide them into finer sprays so the crown stays transparent in front of the shop.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 16,
+      "model": "heavy",
+      "why": "Keep the branching legible while leaving nearby fixtures visible."
+    },
+    "preview": "thumbs/slot-street-tree.svg",
+    "needs": [
+      "A continuous tapered trunk and leader with alternating boughs, paired twigs and leaf clusters.",
+      "At least 7 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of tree-root-collar."
+    ]
+  }
+}

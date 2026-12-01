@@ -1,0 +1,84 @@
+{
+  "item_id": "window-3-sill",
+  "title": "Project the level 3 sill",
+  "brief": "Project a drained sill below the central sash between the two iron stacks. The visible nose and small supporting corbels give the foot of this opening a shadow. Mount at centre-stool-3 (metres, Y up). A projecting nose over a throat, a recessed stool and regularly spaced corbels. Use short throat / medium throat / deep throat and tune the dimensions in spec.ranges. Check window-3-sill locally before submission.",
+  "acceptance": "Automatic starter check. Supply 4–10 divisions, 6–72 structural members and 3 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.012 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/window-3-sill.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "family": "sill",
+    "anchor": {
+      "name": "centre-stool-3",
+      "at": [
+        10.04796,
+        10.146,
+        0.0225
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        1.23,
+        1.39
+      ],
+      "height_m": [
+        0.11,
+        0.16
+      ],
+      "depth_m": [
+        0.15,
+        0.23
+      ],
+      "divisions": [
+        2,
+        10
+      ],
+      "gauge_m": [
+        0.019,
+        0.033
+      ]
+    },
+    "profiles": [
+      "short throat",
+      "medium throat",
+      "deep throat"
+    ],
+    "limits": {
+      "min_members": 6,
+      "max_members": 72,
+      "min_roles": 3,
+      "min_distance": 0.012,
+      "min_divisions": 4
+    },
+    "mount_reach_m": 0.1965,
+    "envelope": {
+      "min": [
+        9.318,
+        10.12,
+        0.004
+      ],
+      "max": [
+        10.778,
+        10.325,
+        0.467
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Project a drained sill below the central sash between the two iron stacks. The visible nose and small supporting corbels give the foot of this opening a shadow.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Balance the depth of the ledge against the window reveal."
+    },
+    "preview": "thumbs/slot-window-3-sill.svg",
+    "needs": [
+      "A projecting nose over a throat, a recessed stool and regularly spaced corbels.",
+      "At least 4 repeated divisions and 3 structural roles.",
+      "Keep the fixing within 10 mm of centre-stool-3."
+    ]
+  }
+}

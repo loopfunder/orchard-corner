@@ -1,0 +1,11 @@
+{
+  "slot": "street-mailbox",
+  "anchor": "mailbox-sole",
+  "offset_m": [0, 0, 0],
+  "width_m": 0.53,
+  "height_m": 1.31,
+  "depth_m": 0.51,
+  "divisions": 12,
+  "gauge_m": 0.027,
+  "profile": "high mouth"
+}

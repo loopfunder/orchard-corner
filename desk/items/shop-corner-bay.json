@@ -1,0 +1,83 @@
+{
+  "item_id": "shop-corner-bay",
+  "title": "Frame the corner display bay",
+  "brief": "Turn the last stretch of display windows toward Delancey. A darker pane rhythm and a continuous plinth carry the frontage to the corner. Mount at corner-shop-sill (metres, Y up). A plinth, head, mullions, crossbars and kickplates framing individual panes. Use low rail / middle rail / high rail and tune the dimensions in spec.ranges. Check shop-corner-bay locally before submission.",
+  "acceptance": "Automatic showcase check. Supply 6–10 divisions, 20–256 structural members and 5 roles. Mount within 0.010 m, stay inside the listed world envelope and clear the retained building and accepted parts. Shape distance must reach 0.02 from the slot outline and accepted shapes (a higher peer limit applies).",
+  "slot_path": "parts/shop-corner-bay.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "storefront",
+    "anchor": {
+      "name": "corner-shop-sill",
+      "at": [
+        16.98,
+        0.41,
+        0.01
+      ]
+    },
+    "tolerance_m": 0.01,
+    "ranges": {
+      "width_m": [
+        6.42,
+        6.57
+      ],
+      "height_m": [
+        2.6,
+        2.69
+      ],
+      "depth_m": [
+        0.11,
+        0.19
+      ],
+      "divisions": [
+        3,
+        10
+      ],
+      "gauge_m": [
+        0.043,
+        0.078
+      ]
+    },
+    "profiles": [
+      "low rail",
+      "middle rail",
+      "high rail"
+    ],
+    "limits": {
+      "min_members": 20,
+      "max_members": 256,
+      "min_roles": 5,
+      "min_distance": 0.02,
+      "min_divisions": 6
+    },
+    "envelope": {
+      "min": [
+        13.677,
+        0.391,
+        -0.009
+      ],
+      "max": [
+        20.283,
+        3.118,
+        0.218
+      ]
+    }
+  },
+  "detail": {
+    "summary": "Turn the last stretch of display windows toward Delancey. A darker pane rhythm and a continuous plinth carry the frontage to the corner.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 16,
+      "model": "heavy",
+      "why": "Set a coherent display rhythm between the two fixed shop boundaries."
+    },
+    "preview": "thumbs/slot-shop-corner-bay.svg",
+    "needs": [
+      "A plinth, head, mullions, crossbars and kickplates framing individual panes.",
+      "At least 6 repeated divisions and 5 structural roles.",
+      "Keep the fixing within 10 mm of corner-shop-sill."
+    ]
+  }
+}
