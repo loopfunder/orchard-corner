@@ -1,0 +1,11 @@
+{
+  "slot": "corner-bollards",
+  "anchor": "first-bollard-socket",
+  "offset_m": [0, 0, 0],
+  "width_m": 2.48,
+  "height_m": 0.686,
+  "depth_m": 0.218,
+  "divisions": 4,
+  "gauge_m": 0.027,
+  "profile": "high band"
+}
