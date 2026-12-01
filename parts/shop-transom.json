@@ -1,0 +1,15 @@
+{
+  "slot": "shop-transom",
+  "anchor": "shop-transom-bottom",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 1.263,
+  "height_m": 0.419,
+  "depth_m": 0.111,
+  "divisions": 7,
+  "gauge_m": 0.032,
+  "profile": "alternate lead"
+}
