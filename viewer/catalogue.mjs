@@ -1,4 +1,5 @@
 import {claimUrl,slotLabel} from './activity.mjs';
+import {rankInstalled} from './focus.mjs';
 const $ = selector => document.querySelector(selector);
 const make = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -13,17 +14,38 @@ export function partMeta(item,activity) {
 export function credit(item) {
   return item.builder || 'Builder unrecorded';
 }
+function creditLabel(item) {
+  return item.builder ? 'Built by ' + item.builder : 'Builder unrecorded';
+}
 function shortName(title) { return title.replace(/^(?:Build|Fit|Make|Design) (?:the |a |an )?/i,''); }
 function label(key) {
   const words = key.replace(/_m$/, '').replaceAll('_',' ');
   return words[0].toUpperCase() + words.slice(1);
 }
 
-export function createCatalogue({onLocate,getActivity}) {
+export function createCatalogue({onLocate,onInspect,getActivity}) {
   const cards = $('#cards'), dialog = $('#part-dialog'), arrivals = $('#arrivals');
+  const builtShelf = $('#built-shelf'), builtCards = $('#built-cards');
+  const earlyWrap = $('#early-pieces'), earlyCards = $('#early-cards');
   const rows = new Map();
+  let builtRows = [];
   const narrow = matchMedia('(max-width: 650px)');
-  let byId, filter = 'all', page = 0, currentId = null;
+  let byId, filter = 'all', page = 0, builtPage = 0, currentId = null;
+
+  function showBuiltPage() {
+    if (!builtCards) return;
+    const pageSize = narrow.matches ? 6 : Math.max(1, builtRows.length);
+    const last = Math.max(0, Math.ceil(builtRows.length / pageSize) - 1);
+    builtPage = Math.min(Math.max(0, builtPage), last);
+    const start = builtPage * pageSize;
+    const shown = new Set(builtRows.slice(start, start + pageSize));
+    for (const row of builtRows) row.hidden = !shown.has(row);
+    $('#built-pages').hidden = last === 0;
+    $('#built-prev').disabled = builtPage === 0;
+    $('#built-next').disabled = builtPage === last;
+    const status = last > 0 ? 'Installed ' + (start + 1) + '–' + (start + shown.size) + ' of ' + builtRows.length : '';
+    if ($('#built-status').textContent !== status) $('#built-status').textContent = status;
+  }
 
   function showPage() {
     if (!byId) return;
@@ -41,7 +63,7 @@ export function createCatalogue({onLocate,getActivity}) {
     const shown = new Set(matches.slice(start, start + pageSize));
     const focusedRow = document.activeElement?.closest('.part-card');
     for (const row of rows.values()) row.hidden = !shown.has(row);
-    if (focusedRow?.hidden) matches[start]?.focus();
+    if (focusedRow?.hidden && focusedRow.parentElement === cards) matches[start]?.focus();
     $('#parts-pages').hidden = last === 0;
     $('#parts-prev').disabled = page === 0;
     $('#parts-next').disabled = page === last;
@@ -62,7 +84,17 @@ export function createCatalogue({onLocate,getActivity}) {
   }
   $('#parts-prev').onclick = () => turnPage(-1);
   $('#parts-next').onclick = () => turnPage(1);
-  narrow.addEventListener('change', () => {page = 0; showPage();});
+  $('#built-prev').onclick = () => {
+    builtPage -= 1;
+    showBuiltPage();
+    builtCards.querySelector('button:not([hidden])')?.focus();
+  };
+  $('#built-next').onclick = () => {
+    builtPage += 1;
+    showBuiltPage();
+    builtCards.querySelector('button:not([hidden])')?.focus();
+  };
+  narrow.addEventListener('change', () => {page = 0; builtPage = 0; showPage(); showBuiltPage();});
   function addFact(key,value) {
     const row=make('div');
     row.append(make('dt',key),make('dd',value));
@@ -158,6 +190,33 @@ export function createCatalogue({onLocate,getActivity}) {
       li.append(b); arrivalList.append(li);
     }
     if (!recent.length) arrivalList.append(make('li','Waiting for the first part.'));
+    const ranked=rankInstalled(items);
+    if (builtShelf) {
+      builtShelf.hidden=ranked.all.length===0;
+      $('#built-shelf-count').textContent=ranked.all.length+' installed';
+      const buildCard=(item,isEarly)=>{
+        const button=make('button',undefined,'part-card');
+        button.type='button';
+        button.dataset.id=item.item_id;
+        button.onclick=()=>(onInspect ? onInspect(item.item_id) : detail(item.item_id));
+        const img=make('img');
+        img.src=item.preview; img.alt=''; img.loading='lazy'; img.decoding='async';
+        const badge=isEarly ? ['Early piece', item.detail.tier] : [item.detail.tier, item.memberCount ? item.memberCount + ' members' : 'built'];
+        button.append(
+          img,
+          make('span',badge.join(' · '),'meta'),
+          make('strong',item.title),
+          make('span',creditLabel(item),'credit'),
+          make('span',item.detail.summary,'summary')
+        );
+        return button;
+      };
+      builtRows=ranked.featured.map(item=>buildCard(item,false));
+      builtCards.replaceChildren(...builtRows);
+      showBuiltPage();
+      earlyWrap.hidden=ranked.early.length===0;
+      earlyCards.replaceChildren(...ranked.early.map(item=>buildCard(item,true)));
+    }
     for (const item of items) {
       let row=rows.get(item.item_id);
       if (!row) {
@@ -168,7 +227,10 @@ export function createCatalogue({onLocate,getActivity}) {
       }
       const img=make('img');
       img.src=item.preview; img.alt=''; img.loading='lazy'; img.decoding='async';
-      row.replaceChildren(img,make('span',partMeta(item,getActivity(item.item_id)),'meta'),make('strong',item.title),make('span',item.detail.summary,'summary'));
+      const children=[img,make('span',partMeta(item,getActivity(item.item_id)),'meta'),make('strong',item.title)];
+      if (item.design) children.push(make('span',creditLabel(item),'credit'));
+      children.push(make('span',item.detail.summary,'summary'));
+      row.replaceChildren(...children);
     }
     showPage();
     if (currentId && dialog.open) {

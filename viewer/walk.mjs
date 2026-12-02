@@ -4,13 +4,14 @@ import {playback} from './playback.mjs';
 import {happeningStrip} from './happening.mjs';
 import {watchCatalogue} from './live.mjs';
 import {createStreet} from './street.mjs';
-import {createCatalogue, partMeta} from './catalogue.mjs';
+import {createCatalogue, partMeta, credit} from './catalogue.mjs';
+import {rankInstalled} from './focus.mjs';
 import {previewItem} from './preview.mjs';
 import {validateDesign} from './design-check.mjs';
 import {parseStrictJson} from './design-json.mjs';
 
 const $ = selector => document.querySelector(selector);
-let street, items = [], live = true;
+let street, items = [], installedOrder = [], live = true;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let activity=null, visitorsWanted=!reduced.matches, presenceEnabled=null, presenceJoined=false, peopleCount=0;
 let closed=false, catalogueReady=false;
@@ -22,6 +23,9 @@ const getActivity=id=>{
   if (byId(id)?.design) return null;
   return activity?.live.get(id) || (activity?.accepted.has(id) ? {state:'accepted'} : null);
 };
+function creditLine(item) {
+  return item.builder ? 'Built by ' + item.builder : credit(item);
+}
 function showLabel(id,force=false) {
   const item=byId(id);
   if (!item) return;
@@ -29,9 +33,16 @@ function showLabel(id,force=false) {
   selected=id;
   $('#place-title').textContent=item.title;
   $('#place-meta').textContent=partMeta(item,getActivity(id));
+  const built=!!item.design;
+  $('#place-credit').textContent=built ? creditLine(item) : '';
+  $('#place-credit').hidden=!built;
+  const canStep=built && installedOrder.length>1 && !player.active;
+  $('#place-prev').hidden=!canStep;
+  $('#place-next').hidden=!canStep;
+  $('#place-overview').hidden=!street;
   $('#place-image').src=item.preview;
   $('#place-desk').href=claimUrl(id);
-  $('#place-desk').hidden=!!item.design || !!getActivity(id) || player.active;
+  $('#place-desk').hidden=built || !!getActivity(id) || player.active;
   $('#place-how').hidden=$('#place-desk').hidden;
   $('#place-note').hidden=false;
   street?.emphasize(id);
@@ -41,16 +52,38 @@ function clearLabel() {
   $('#place-note').hidden=true;
   street?.emphasize(null);
 }
-function findPart(id) {
+function findPart(id, scroll=true) {
   if (!street || !byId(id)) return;
   street.locate(id);
-  showLabel(id);
+  showLabel(id,true);
   const canvas=$('canvas');
-  canvas.focus({preventScroll:true});
-  canvas.scrollIntoView({block:'center'});
+  if (scroll) {
+    canvas.focus({preventScroll:true});
+    canvas.scrollIntoView({block:'center'});
+  }
 }
-const catalogue=createCatalogue({getActivity,onLocate:{available:()=>!!street,show:findPart}});
+function stepInstalled(delta) {
+  if (!installedOrder.length) return;
+  const index=installedOrder.findIndex(i=>i.item_id===selected);
+  const next=installedOrder[((index < 0 ? 0 : index) + delta + installedOrder.length) % installedOrder.length];
+  if (next) findPart(next.item_id,false);
+}
+function returnOverview() {
+  if (!street) return;
+  history.replaceState(null,'','#overview');
+  street.pose('overview');
+  clearLabel();
+  $('canvas').focus({preventScroll:true});
+}
+const catalogue=createCatalogue({
+  getActivity,
+  onLocate:{available:()=>!!street,show:id=>findPart(id,true)},
+  onInspect:id=>street ? findPart(id,true) : catalogue.detail(id),
+});
 $('#place-detail').onclick=()=>catalogue.detail(selected);
+$('#place-overview').onclick=returnOverview;
+$('#place-prev').onclick=()=>stepInstalled(-1);
+$('#place-next').onclick=()=>stepInstalled(1);
 $('#place-note .dismiss').onclick=()=>{clearLabel();$('canvas').focus({preventScroll:true});};
 window.addEventListener('keydown',e=>{
   if (e.key==='Escape' && !$('#part-dialog').open) {clearLabel();$('#arrivals').open=false;}
@@ -60,7 +93,12 @@ try {
   street=createStreet({
     onSelect:showLabel,onClear:clearLabel,onPoint:p=>presence.move(p),
     onActivate:id=>{
-      if (byId(id)?.design || player.active) {catalogue.detail(id);return;}
+      if (player.active) {catalogue.detail(id);return;}
+      if (byId(id)?.design) {
+        if (selected===id && street.currentView()==='part') catalogue.detail(id);
+        else findPart(id,false);
+        return;
+      }
       showLabel(id,true);
       const action=$('#place-desk').hidden?$('#place-detail'):$('#place-desk');
       action.focus({preventScroll:true});
@@ -176,6 +214,8 @@ function update(nextItems, arrivals, initial) {
     if (!next.design && byId(next.item_id)?.design) activity?.accepted.delete(next.item_id);
   }
   items=nextItems;catalogueReady=true;
+  const ranked=rankInstalled(items);
+  installedOrder=ranked.all;
   $('#replay').removeAttribute('aria-disabled');
   for (const item of arrivals) observed.set(item.item_id,new Date().toISOString());
   for (const item of items) if (!item.design) observed.delete(item.item_id);
@@ -190,7 +230,8 @@ function update(nextItems, arrivals, initial) {
   const query=new URLSearchParams(location.search);
   if (query.get('replay')==='1') void player.enter();
   else if (query.get('proposal') && previewRevision===0) void proposal(query.get('proposal'));
-  else routePart();
+  else if (location.hash) routePart();
+  else if (ranked.lead && street) findPart(ranked.lead.item_id,false);
   syncPresence();
 }
 

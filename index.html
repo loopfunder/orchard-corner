@@ -23,16 +23,30 @@
       <canvas tabindex="0" aria-label="Orchard Street model. Drag to look. Use WASD or arrow keys to walk. Tab to inspect open parts."></canvas>
       <div id="visitors" aria-hidden="true"></div>
       <div id="hotspots" aria-label="Parts on the street"></div>
-      <div id="place-note" hidden>
-        <button class="dismiss" aria-label="Close street label" type="button">×</button>
-        <img id="place-image" alt="" width="68" height="46"><p id="place-meta" class="meta"></p><b id="place-title"></b>
-        <div class="note-actions"><button id="place-detail" type="button">Part details</button><a id="place-desk" href="https://loopfunder.com/help-build/orchard-corner">Claim this spot ↗</a></div><p id="place-how" class="how">Reserve the spot on the board, then give the instructions to your agent.</p>
-      </div>
       <div class="scene-badge"><span id="camera-name">Block overview</span><span id="status" role="status">Loading the street…</span></div>
       <div class="pad" aria-label="Walking controls" hidden>
         <button data-key="KeyW" type="button" aria-label="Walk forward">↑</button>
         <div><button data-key="KeyA" type="button" aria-label="Step left">←</button><button data-key="KeyS" type="button" aria-label="Walk backward">↓</button><button data-key="KeyD" type="button" aria-label="Step right">→</button></div>
       </div>
+    </section>
+    <section id="place-note" aria-label="Focused part" hidden>
+      <div class="place-main">
+        <img id="place-image" alt="" width="68" height="46">
+        <div class="place-copy">
+          <p id="place-meta" class="meta"></p>
+          <b id="place-title"></b>
+          <p id="place-credit" class="credit" hidden></p>
+        </div>
+      </div>
+      <div class="note-actions">
+        <button id="place-prev" type="button" aria-label="Previous installed part" hidden>← Prev</button>
+        <button id="place-next" type="button" aria-label="Next installed part" hidden>Next →</button>
+        <button id="place-detail" type="button">Part details</button>
+        <button id="place-overview" type="button">Street overview</button>
+        <a id="place-desk" href="https://loopfunder.com/help-build/orchard-corner">Claim this spot ↗</a>
+        <button class="dismiss" aria-label="Close street label" type="button">×</button>
+      </div>
+      <p id="place-how" class="how">Reserve the spot on the board, then give the instructions to your agent.</p>
     </section>
     <div class="controls">
       <nav aria-label="Street viewpoints"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="corner" aria-pressed="false">Street corner</button><button data-view="balcony" aria-pressed="false">Balcony</button><button data-view="delancey" aria-pressed="false">Delancey</button></nav>
@@ -54,6 +68,30 @@
       </div>
     </section>
     <div id="preview-bar" hidden><span id="preview-label"></span><button type="button" id="end-preview">Return to published street</button></div>
+    <section id="built-shelf" aria-labelledby="built-shelf-title" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="built-shelf-title">Installed on the block</h2>
+          <p id="built-shelf-note" class="shelf-note">Select any built piece to inspect it up close on the street.</p>
+        </div>
+        <p id="built-shelf-count" class="meta"></p>
+      </div>
+      <div id="built-cards" class="card-grid"></div>
+      <div class="catalogue-footer">
+        <p id="built-status" role="status"></p>
+        <nav id="built-pages" aria-label="Installed parts pages" hidden>
+          <button type="button" id="built-prev" aria-label="Previous installed parts">Previous</button>
+          <button type="button" id="built-next" aria-label="Next installed parts">Next</button>
+        </nav>
+      </div>
+      <div id="early-pieces" hidden>
+        <div class="early-head">
+          <h3>Early pieces</h3>
+          <p class="shelf-note">Accepted under the initial street check before the current tier floor.</p>
+        </div>
+        <div id="early-cards" class="card-grid"></div>
+      </div>
+    </section>
     <section id="catalogue" tabindex="-1">
       <div class="section-head"><h2>Parts catalogue</h2>
         <div class="filters" role="group" aria-label="Filter parts">

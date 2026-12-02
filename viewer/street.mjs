@@ -2,6 +2,7 @@ import {slotLabel} from './activity.mjs';
 import {arrivalFrame} from './live.mjs';
 import * as T from '../vendor/three.mjs';
 import {buildMembers, previewDesign} from './geometry.mjs';
+import {partCameraPlan} from './focus.mjs';
 
 const vec = (x, y, z) => new T.Vector3(x, y, z);
 const up = vec(0, 1, 0);
@@ -36,9 +37,12 @@ function partMesh(cube, item, design, ghost) {
   }
   if (ghost) return instances(members,wire);
   const mesh = instances(members.filter(m=>!glazing.has(m.role)),{roughness:.76, metalness:.12});
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
   const panes = members.filter(m=>glazing.has(m.role));
   if (panes.length) {
-    const glass = instances(panes,{transparent:true, opacity:.34, depthWrite:false, roughness:.28});
+    const glass = instances(panes,{transparent:true, opacity:.46, depthWrite:false, roughness:.14, metalness:.32});
+    glass.receiveShadow = true;
     mesh.add(glass);
     mesh.boundingBox.union(glass.boundingBox);
   }
@@ -68,16 +72,24 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
   const camera = new T.PerspectiveCamera(45, 1, .08, 400), scene = new T.Scene();
   scene.background = new T.Color(0xc5d4d8);
-  scene.add(new T.HemisphereLight(0xf8f5ed, 0xb5a18b, 2.1));
-  const sun = new T.DirectionalLight(0xffedcd, 2.2);
-  sun.position.set(19,36,27);
+  scene.add(new T.HemisphereLight(0xf8f5ed, 0xb09c86, 1.55));
+  const sun = new T.DirectionalLight(0xffeed0, 2.25);
+  sun.position.set(16,30,26);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.radius = 2.5;
+  sun.shadow.bias = -.0006;
+  sun.shadow.normalBias = .04;
+  Object.assign(sun.shadow.camera, {left:-16, right:24, top:20, bottom:-10, near:6, far:65});
   scene.add(sun);
   const cube = new T.BoxGeometry();
   cube.computeBoundingBox();
   const records = new Map(), animations = new Map();
-  let yaw = 0, pitch = 0, view = 'overview', selected = null, poseChanged = true;
+  let yaw = 0, pitch = 0, view = 'overview', selected = null, focusedId = null, poseChanged = true;
   const held = new Set();
   let visitors=[], focusPoint=null, dirty=true, checking=false;
   const hotspotLayer = document.querySelector('#hotspots');
@@ -110,13 +122,14 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
     frame(bounds,vec(.48,.42,1));
   }
 
-  function setView(id) {
+  function setView(id, label) {
     view = Object.hasOwn(views,id) || id === 'part' ? id : 'overview';
-    document.querySelector('#camera-name').textContent = viewNames[view];
+    document.querySelector('#camera-name').textContent = label || viewNames[view];
     for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===view));
-    pad.hidden = view === 'overview';
+    pad.hidden = view === 'overview' || view === 'part';
   }
   function pose(id) {
+    focusedId = null;
     setView(id === 'part' ? 'overview' : id);
     held.clear();
     if (view === 'overview') overview();
@@ -129,10 +142,10 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
   function locate(id) {
     const record = records.get(id);
     if (!record) return;
-    setView('part');
-    // Ground markings need a higher viewpoint than an upright facade piece.
-    const size = record.mesh.boundingBox.getSize(vec());
-    frame(record.mesh.boundingBox, vec(.28,size.y < .15 ? 1.2 : .32,1));
+    focusedId = id;
+    setView('part', 'Close view · ' + record.item.title);
+    const plan = partCameraPlan(record.mesh.boundingBox, camera.aspect, camera.fov, record.item.spec);
+    look(vec(...plan.position), vec(...plan.target));
     renderPose();
   }
   function emphasize(id) {
@@ -342,6 +355,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
     if (view==='overview') overview();
+    else if (view==='part' && focusedId && records.has(focusedId)) locate(focusedId);
     poseChanged=true;
   }
   new ResizeObserver(resize).observe(canvas);
@@ -361,6 +375,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
   const movement = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown']);
   function startMove(key) {
     if (view==='overview') pose('corner');
+    else if (view==='part') pad.hidden=false;
     held.add(key);
   }
   canvas.addEventListener('keydown', e => {
@@ -413,7 +428,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
   }
   function finishArrival(mesh) {
     mesh.position.y=0;mesh.material.opacity=1;mesh.material.emissiveIntensity=0;
-    for (const pane of mesh.children) pane.material.opacity=.34;
+    for (const pane of mesh.children) pane.material.opacity=.46;
     mesh.material.transparent=false;
     mesh.material.depthWrite=true;
     mesh.material.needsUpdate=true;
@@ -438,7 +453,7 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
       const frame=arrivalFrame(start,now,reducedMotion.matches);
       mesh.position.y=frame.lift;
       mesh.material.opacity=frame.opacity;
-      for (const pane of mesh.children) pane.material.opacity=.34*frame.opacity;
+      for (const pane of mesh.children) pane.material.opacity=.46*frame.opacity;
       mesh.material.emissiveIntensity=frame.glow;
       if (frame.done) finishArrival(mesh);
     }
@@ -450,8 +465,12 @@ export function createStreet({onSelect, onClear, onActivate, onReady, onError, o
     if (focusPoint) onPoint?.(focusPoint);
     if (dirty) {renderer.render(scene,camera);dirty=false;}
   });
-  new T.GLTFLoader().loadAsync('assets/corner.glb').then(gltf=>{scene.add(gltf.scene);dirty=true;canvas.dataset.ready="true";onReady();},onError);
-  return {sync,locate,emphasize,activity,replayVisibility,setVisitors,placed,
+  new T.GLTFLoader().loadAsync('assets/corner.glb').then(gltf=>{
+    gltf.scene.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true;}});
+    scene.add(gltf.scene);dirty=true;canvas.dataset.ready="true";onReady();
+  },onError);
+  return {sync,locate,emphasize,activity,replayVisibility,setVisitors,placed,pose,
+    currentView(){return view;},
     replayView(){if(view==='part') pose('overview');},
   };
 }
