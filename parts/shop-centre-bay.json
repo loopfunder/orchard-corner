@@ -1,0 +1,15 @@
+{
+  "slot": "shop-centre-bay",
+  "anchor": "centre-shop-sill",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 7.86,
+  "height_m": 2.665,
+  "depth_m": 0.154,
+  "divisions": 10,
+  "gauge_m": 0.056,
+  "profile": "high rail"
+}
