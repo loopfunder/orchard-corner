@@ -1,0 +1,15 @@
+{
+  "slot": "shop-corner-bay",
+  "anchor": "corner-shop-sill",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 6.52,
+  "height_m": 2.665,
+  "depth_m": 0.154,
+  "divisions": 7,
+  "gauge_m": 0.056,
+  "profile": "high rail"
+}
