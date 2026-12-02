@@ -1,0 +1,11 @@
+{
+  "slot": "wall-standpipe",
+  "anchor": "standpipe-wall-plate",
+  "offset_m": [0, 0, 0],
+  "width_m": 0.461,
+  "height_m": 0.353,
+  "depth_m": 0.197,
+  "divisions": 9,
+  "gauge_m": 0.0408,
+  "profile": "long link"
+}
