@@ -1,0 +1,15 @@
+{
+  "slot": "escape-corner-deck-2",
+  "anchor": "back-tie-corner-2",
+  "offset_m": [
+    0,
+    0,
+    0
+  ],
+  "width_m": 3.69,
+  "height_m": 0.956,
+  "depth_m": 0.924,
+  "divisions": 24,
+  "gauge_m": 0.031,
+  "profile": "middle knee rail"
+}
