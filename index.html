@@ -60,7 +60,14 @@
           <button data-filter="all" aria-pressed="true">All parts</button><button data-filter="open" aria-pressed="false">Open</button><button data-filter="built" aria-pressed="false">Built</button>
         </div>
       </div>
-      <div id="cards"></div><p id="catalogue-status" role="status">Loading parts…</p>
+      <div id="cards"></div>
+      <div class="catalogue-footer">
+        <p id="catalogue-status" role="status">Loading parts…</p>
+        <nav id="parts-pages" aria-label="Parts catalogue pages" hidden>
+          <button type="button" id="parts-prev" aria-label="Previous parts">Previous</button>
+          <button type="button" id="parts-next" aria-label="Next parts">Next</button>
+        </nav>
+      </div>
     </section>
   </main>
   <footer class="frame"><span>103 Orchard Street · Manhattan</span><div class="footer-links">

@@ -22,27 +22,54 @@ function label(key) {
 export function createCatalogue({onLocate,getActivity}) {
   const cards = $('#cards'), dialog = $('#part-dialog'), arrivals = $('#arrivals');
   const rows = new Map();
-  let byId = new Map(), filter = 'all', currentId = null;
+  const narrow = matchMedia('(max-width: 650px)');
+  let byId, filter = 'all', page = 0, currentId = null;
 
-  function setFilter(next) {
-    filter=next;
-    let visible=0;
-    for (const [id,row] of rows) {
-      const item=byId.get(id);
-      row.hidden = filter==='open' ? !!item.design || !!getActivity(id) : filter==='built' && !item.design;
-      if (!row.hidden) visible++;
+  function showPage() {
+    if (!byId) return;
+    const matches = [];
+    for (const [id, row] of rows) {
+      const item = byId.get(id);
+      if (filter === 'all' || (filter === 'built' ? !!item.design : !item.design && !getActivity(id))) {
+        matches.push(row);
+      }
     }
-    for (const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
-    $('#catalogue-status').textContent = visible ? '' : 'No '+(filter==='all'?'':filter+' ')+'parts to show.';
+    const pageSize = narrow.matches ? 6 : Math.max(1, matches.length);
+    const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
+    page = Math.min(Math.max(0, page), last);
+    const start = page * pageSize;
+    const shown = new Set(matches.slice(start, start + pageSize));
+    const focusedRow = document.activeElement?.closest('.part-card');
+    for (const row of rows.values()) row.hidden = !shown.has(row);
+    if (focusedRow?.hidden) matches[start]?.focus();
+    $('#parts-pages').hidden = last === 0;
+    $('#parts-prev').disabled = page === 0;
+    $('#parts-next').disabled = page === last;
+    const status = matches.length === 0 ? 'No ' + (filter === 'all' ? '' : filter + ' ') + 'parts to show.'
+      : last > 0 ? 'Parts ' + (start + 1) + '–' + (start + shown.size) + ' of ' + matches.length : '';
+    if ($('#catalogue-status').textContent !== status) $('#catalogue-status').textContent = status;
   }
-  for (const b of document.querySelectorAll('[data-filter]')) b.onclick=()=>setFilter(b.dataset.filter);
+  for (const button of document.querySelectorAll('[data-filter]')) button.onclick = () => {
+    filter = button.dataset.filter;
+    page = 0;
+    for (const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed',String(b===button));
+    showPage();
+  };
+  function turnPage(change) {
+    page += change;
+    showPage();
+    cards.querySelector('button:not([hidden])')?.focus();
+  }
+  $('#parts-prev').onclick = () => turnPage(-1);
+  $('#parts-next').onclick = () => turnPage(1);
+  narrow.addEventListener('change', () => {page = 0; showPage();});
   function addFact(key,value) {
     const row=make('div');
     row.append(make('dt',key),make('dd',value));
     $('#dialog-facts').append(row);
   }
   function detail(id) {
-    const item=byId.get(id);
+    const item=byId?.get(id);
     if (!item) return;
     if (currentId!==id) $('#copy-status').textContent='';
     currentId=id;
@@ -143,7 +170,7 @@ export function createCatalogue({onLocate,getActivity}) {
       img.src=item.preview; img.alt=''; img.loading='lazy'; img.decoding='async';
       row.replaceChildren(img,make('span',partMeta(item,getActivity(item.item_id)),'meta'),make('strong',item.title),make('span',item.detail.summary,'summary'));
     }
-    setFilter(filter);
+    showPage();
     if (currentId && dialog.open) {
       if (byId.has(currentId)) detail(currentId);
       else dialog.close();
@@ -158,7 +185,7 @@ export function createCatalogue({onLocate,getActivity}) {
       if (!item.design && !activity) open++;
     }
     $('#open-count').textContent=open;
-    setFilter(filter);
+    showPage();
     if (dialog.open && currentId) detail(currentId);
   }
   return {update,detail,refreshActivity};

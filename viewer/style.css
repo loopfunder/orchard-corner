@@ -74,7 +74,11 @@ h2 {font-size:clamp(30px,3.2vw,52px);line-height:1.1;letter-spacing:-.045em}
 .part-card strong {font:normal 23px/1.14 var(--serif);letter-spacing:-.025em}
 .part-card:hover strong,.part-card:focus-visible strong {text-decoration:underline;text-underline-offset:.17em}
 .part-card .summary {margin:8px 0 0;color:var(--muted);font-size:14px}
+.catalogue-footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 #catalogue-status {color:var(--muted);padding-top:12px}
+#parts-pages {display:flex;gap:6px;padding-top:12px}
+#parts-pages button {min-height:44px;padding:8px 12px;border:1px solid var(--line);background:transparent}
+#parts-pages button:disabled {color:var(--muted);opacity:.6;cursor:default}
 footer.frame {padding-block:22px 32px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;flex-wrap:wrap}
 .footer-links {display:flex;gap:18px;flex-wrap:wrap}
 .file {position:relative;color:var(--leaf);text-decoration:underline;text-underline-offset:.22em}
