@@ -200,7 +200,7 @@ async function proposal(id) {
 const renderStrip=happeningStrip(id=>catalogue.detail(id));
 function syncActivity() {
   street?.activity(player.active?null:activity?.live);
-  catalogue.refreshActivity();
+  catalogue.refreshActivity(activity?.online===false?null:activity?.desk??null);
   renderStrip(items,activity,observed);
   if (selected) showLabel(selected,true);
 }
@@ -259,6 +259,7 @@ function syncPresence() {
 $('#people').onclick=()=>{visitorsWanted=!visitorsWanted;syncPresence();presenceUI();};
 reduced.addEventListener('change',()=>{visitorsWanted=!reduced.matches;syncPresence();});
 const desk=watchActivity({
+  board:true,
   onUpdate:next=>{activity=next;syncActivity();},
   onOffline:()=>{if (activity?.live.size) {activity={...activity,online:false,live:new Map()};syncActivity();}},
 });

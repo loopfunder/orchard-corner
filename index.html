@@ -15,7 +15,7 @@
   </header>
   <main class="frame">
     <section class="progress" aria-label="Block progress">
-      <div class="tally"><b id="built-count">–</b> built <span class="divider"></span> <b id="open-count">–</b> open <progress id="completion" aria-label="Pieces built" max="1" value="0"></progress></div>
+      <div class="tally"><span class="sr-only" id="count-line"></span><span aria-hidden="true"><b id="built-count">–</b> built<span class="tally-detail" id="built-detail"></span></span><span id="open-part" aria-hidden="true" hidden><span class="divider"></span> <b id="open-count"></b> open<span class="tally-detail" id="open-total"></span></span> <progress id="completion" aria-label="Pieces built" max="1" value="0" hidden></progress></div>
       <details id="arrivals" aria-label="Recent arrivals"><summary>Recent arrivals</summary><ol id="arrivals-list"></ol></details>
       <button type="button" id="live" aria-pressed="true" title="Pause or resume catalogue updates every 20 seconds"><span class="lamp"></span><span id="live-text">Live updates</span></button>
     </section>

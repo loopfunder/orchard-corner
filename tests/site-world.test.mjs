@@ -46,14 +46,13 @@ test('visible desk polling sends the cursor, backs off offline, aborts stale rea
   w.setLive(true);pending.shift()(Response.json(fixture.activity[2]));await idle();
   assert.equal(updates.at(-1).cursor,'third-page');w.setLive(false);
 });
-test('history orders additions and removals, scrubs backward, ends at publication and falls back offline',async()=>{
+test('history leaves removed installations out, ends at publication and falls back offline',async()=>{
   const {makeReplay,replayFrame}=await load('replay');
   const replay=makeReplay(items,[...fixture.timeline.items].reverse());
-  assert.deepEqual(replay.events.map(e=>e.id),['street-mailbox','orchard-balcony','street-mailbox']);
+  assert.deepEqual(replay.events.map(e=>e.id),['orchard-balcony']);
+  assert(replay.events.every(e=>!e.remove));
   assert.deepEqual([...replayFrame(replay,0).ids],[]);
-  assert.deepEqual([...replayFrame(replay,2).ids],['street-mailbox','orchard-balcony']);
-  assert.deepEqual([...replayFrame(replay,3).ids],['orchard-balcony']);
-  assert.deepEqual([...replayFrame(replay,1).ids],['street-mailbox']);
+  assert.deepEqual([...replayFrame(replay,1).ids],['orchard-balcony']);
   assert(replay.duration<=750);
   const fallback=makeReplay(items,null);
   assert.deepEqual([...replayFrame(fallback,fallback.events.length).ids],['orchard-balcony']);
@@ -104,7 +103,7 @@ test('timeline is a credential-free read with catalogue fallback on wrong projec
   }
 });
 
-test('a later installation survives an earlier installation leaving, and undated catalogue pieces finish last',async()=>{
+test('a refill arrives as a normal placement and undated catalogue pieces finish last',async()=>{
   const {makeReplay,replayFrame}=await load('replay');
   const current=[{item_id:'a',design:{}},{item_id:'b',design:{}}];
   const history=[
@@ -112,28 +111,32 @@ test('a later installation survives an earlier installation leaving, and undated
     {item_id:'a',accepted_at:'2026-01-02',removed_at:null},
   ];
   const plan=makeReplay(current,history);
-  assert.equal(plan.events.length,4);
-  assert.deepEqual([...replayFrame(plan,3).ids],['a']);
-  assert.deepEqual([...replayFrame(plan,4).ids],['a','b']);
-  const many=makeReplay(current,Array.from({length:900},()=>history[0]));
+  assert.equal(plan.events.length,2);
+  assert.deepEqual([...replayFrame(plan,1).ids],['a']);
+  assert.deepEqual([...replayFrame(plan,1).historical],[]);
+  assert.deepEqual([...replayFrame(plan,2).ids],['a','b']);
+  const many=makeReplay(current,Array.from({length:900},()=>history[1]));
   assert.equal(many.duration,40000);
 });
 
-test('a retired ticket still contributes its dated arrival and removal to full replay',async()=>{
+test('a removed ticket never appears in the public replay',async()=>{
   const {makeReplay,replayFrame}=await load('replay');
   const plan=makeReplay(items,[...fixture.timeline.items,{item_id:'retired',title:'Former awning',handle:'~ada',
     accepted_at:'2025-01-01',removed_at:'2025-02-01'}]);
-  assert.equal(replayFrame(plan,1).event.title,'Former awning');
-  assert(replayFrame(plan,1).ids.has('retired'));
-  assert(!replayFrame(plan,2).ids.has('retired'));
+  assert(plan.events.every(e=>e.id!=='retired' && e.id!=='street-mailbox'));
+  for (let step=0;step<=plan.events.length;step++) assert(!replayFrame(plan,step).ids.has('retired'));
 });
 
-test('an older installation of a rebuilt part uses the historical outline until its removal',async()=>{
-  const {makeReplay,replayFrame}=await load('replay');
-  const plan=makeReplay([{item_id:'a',design:{}}],[
-    {item_id:'a',accepted_at:'2026-01-01',removed_at:'2026-01-02'},
-    {item_id:'a',accepted_at:'2026-01-03',removed_at:null},
-  ]);
-  assert.deepEqual([...replayFrame(plan,1).historical??[]],['a']);
-  assert.deepEqual([...replayFrame(plan,3).historical??[]],[]);
+test('the count line separates founding and contributors\' parts and takes open and ticket numbers from the desk',async()=>{
+  const {boardCounters,countLine}=await load('activity');
+  const built=[{item_id:'base-stoop',design:{}},{item_id:'street-tree',design:{}},{item_id:'shop-door',design:{}},{item_id:'street-lamp'}];
+  const rows=['street-tree','shop-door','street-lamp','tree-pit'].map((item_id,i)=>({item_id,state:i<2?'merged':'open'}));
+  const desk=boardCounters({project:{slug:'orchard-corner'},items:rows,counters:{open:2,merged:2}});
+  assert.equal(countLine(built,desk).text,'3 built: 1 founding, 2 by contributors · 2 open of 4 parts');
+  assert.equal(countLine(built.slice(1),desk).text,'2 built, all by contributors · 2 open of 4 parts');
+  const ahead=boardCounters({project:{slug:'orchard-corner'},items:rows,counters:{open:1,merged:3}});
+  assert.equal(countLine(built.slice(1),ahead).built,3,'a merged ticket counts before its part is published');
+  assert.deepEqual(countLine(built,null),{built:3,text:'3 built'},'no open or ticket numbers without the desk');
+  assert.equal(boardCounters({project:{slug:'other'},items:rows,counters:{open:2,merged:2}}),null);
+  assert.equal(boardCounters({project:{slug:'orchard-corner'},items:rows,counters:{open:2}}),null);
 });

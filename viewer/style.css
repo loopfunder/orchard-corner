@@ -23,6 +23,7 @@ h1 i {color:var(--brick);font-weight:normal}
 .progress {display:flex;align-items:center;gap:18px;border-block:1px solid var(--line);min-height:58px;margin-bottom:12px;position:relative;font-size:13px}
 .tally {display:flex;align-items:baseline;gap:5px}
 .tally b {font-size:24px;color:var(--leaf);font-variant-numeric:tabular-nums}
+.tally-detail {color:var(--muted)}
 .divider {width:1px;height:14px;background:var(--line);margin:0 7px}
 progress {appearance:none;width:clamp(44px,8vw,150px);height:4px;align-self:center;margin-left:12px;background:#d9dbcf;border:0;border-radius:0}
 progress::-webkit-progress-bar {background:#d9dbcf}
@@ -117,6 +118,7 @@ dd {margin:0;text-align:right;overflow-wrap:anywhere}
 @media(max-width:650px) {
   .progress {gap:10px;min-height:54px;font-size:12px}
   .tally b {font-size:20px}.divider {margin:0 3px}progress {display:none}
+  .tally {flex-wrap:wrap;row-gap:0;font-size:12px;line-height:1.3}.tally .divider {display:none}
   #live {padding:6px 9px;gap:5px;font-size:11px}
   .mast {gap:6px}.mast .desk-link {font-size:12px}
   .street {height:clamp(330px,54svh,500px)}

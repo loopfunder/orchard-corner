@@ -1,4 +1,4 @@
-import {claimUrl,slotLabel} from './activity.mjs';
+import {claimUrl,countLine,slotLabel} from './activity.mjs';
 import {rankInstalled} from './focus.mjs';
 const $ = selector => document.querySelector(selector);
 const make = (tag, text, className) => {
@@ -30,7 +30,7 @@ export function createCatalogue({onLocate,onInspect,getActivity}) {
   const rows = new Map();
   let builtRows = [];
   const narrow = matchMedia('(max-width: 650px)');
-  let byId, filter = 'all', page = 0, builtPage = 0, currentId = null;
+  let byId, filter = 'all', page = 0, builtPage = 0, currentId = null, currentItems = [], desk = null;
 
   function showBuiltPage() {
     if (!builtCards) return;
@@ -172,11 +172,8 @@ export function createCatalogue({onLocate,onInspect,getActivity}) {
     byId=new Map(items.map(i=>[i.item_id,i]));
     for (const [id,row] of rows) if (!byId.has(id)) {row.remove();rows.delete(id);}
     const built=items.filter(i=>i.design);
-    $('#built-count').textContent=built.length;
-    $('#open-count').textContent=items.length-built.length;
-    const progress=$('#completion');
-    progress.max=items.length || 1;
-    progress.value=built.length;
+    currentItems=items;
+    tally();
     const recent=built.slice().sort((a,b)=>(b.arrivedAt||'').localeCompare(a.arrivedAt||'') || a.item_id.localeCompare(b.item_id));
     const headline=recent.length ? 'Latest · '+shortName(recent[0].title) : 'Recent arrivals';
     arrivals.querySelector('summary').textContent=headline;
@@ -238,15 +235,27 @@ export function createCatalogue({onLocate,onInspect,getActivity}) {
       else dialog.close();
     }
   }
-  function refreshActivity() {
-    let open=0;
+  function tally() {
+    const line=countLine(currentItems,desk);
+    $('#built-count').textContent=line.built;
+    $('#built-detail').textContent=line.detail ?? '';
+    $('#open-part').hidden=line.open===undefined;
+    $('#open-count').textContent=line.open ?? '';
+    $('#open-total').textContent=line.tickets===undefined ? '' : ' of '+line.tickets+' parts';
+    $('#count-line').textContent=line.text;
+    const progress=$('#completion');
+    progress.hidden=line.tickets===undefined;
+    progress.max=Math.max(1,line.built+(line.open ?? 0));
+    progress.value=line.built;
+  }
+  function refreshActivity(nextDesk=null) {
+    desk=nextDesk;
+    tally();
     for (const [id,row] of rows) {
       const item=byId.get(id), activity=getActivity(id);
       const meta=partMeta(item,activity);
       if (row.querySelector('.meta').textContent!==meta) row.querySelector('.meta').textContent=meta;
-      if (!item.design && !activity) open++;
     }
-    $('#open-count').textContent=open;
     showPage();
     if (dialog.open && currentId) detail(currentId);
   }

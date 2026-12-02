@@ -20,10 +20,10 @@ export function makeReplay(items,history) {
   }
   for (const [index,row] of (history??[]).entries()) {
     if (typeof row?.item_id!=='string' || !Number.isFinite(Date.parse(row.accepted_at))) continue;
-    const historical=Number.isFinite(Date.parse(row.removed_at));
-    event(row.item_id,row.accepted_at,false,row.handle,index,row.title,historical);
-    if (historical) event(row.item_id,row.removed_at,true,row.handle,index,row.title);
-    else covered.add(row.item_id);
+    // A removed installation never appears in the public replay; a refill arrives as a normal placement.
+    if (row.removed_at) continue;
+    event(row.item_id,row.accepted_at,false,row.handle,index,row.title);
+    covered.add(row.item_id);
   }
   for (const id of built) {
     if (!covered.has(id)) {

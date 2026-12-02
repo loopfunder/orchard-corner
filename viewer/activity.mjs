@@ -30,7 +30,27 @@ export function activityState(previous,page) {
   return {live,accepted,seq,cursor:page.cursor};
 }
 
-export function watchActivity({onUpdate,onOffline,get=fetch,schedule=setTimeout,cancel=clearTimeout}) {
+// Desk ticket numbers from the public board read; null when the read is missing or malformed.
+export function boardCounters(board) {
+  if (board?.project?.slug!==project || !Array.isArray(board.items) || board.truncated) return null;
+  const {open,merged}=board.counters??{};
+  if (![open,merged].every(n=>Number.isInteger(n) && n>=0)) return null;
+  return {open,merged,tickets:board.items.length,ids:new Set(board.items.map(item=>item?.item_id))};
+}
+
+// One honest count: founding parts are built parts that are not desk tickets; contributors' parts and
+// the open and ticket numbers come only from the desk. Without the desk only the built number shows.
+export function countLine(items,desk) {
+  const built=(items??[]).filter(item=>item?.design);
+  if (!desk) return {built:built.length,text:built.length+' built'};
+  const founding=built.filter(item=>!desk.ids.has(item.item_id)).length, total=founding+desk.merged;
+  const detail=founding ? founding+' founding, '+desk.merged+' by contributors' : total ? 'all by contributors' : '';
+  const lead=detail ? (founding?': ':', ')+detail : '';
+  return {built:total,detail:lead,open:desk.open,tickets:desk.tickets,
+    text:total+' built'+lead+' · '+desk.open+' open of '+desk.tickets+' parts'};
+}
+
+export function watchActivity({onUpdate,onOffline,get=fetch,schedule=setTimeout,cancel=clearTimeout,board=false}) {
   let enabled=false, timer, request, state, delay=15000;
   async function read() {
     const current=new AbortController();
@@ -38,11 +58,13 @@ export function watchActivity({onUpdate,onOffline,get=fetch,schedule=setTimeout,
     try {
       const url=deskUrl('activity');
       if (state?.cursor) url.searchParams.set('since',state.cursor);
-      const response=await get(url,{credentials:'omit',signal:AbortSignal.any([current.signal,AbortSignal.timeout(10000)])});
+      const signal=AbortSignal.any([current.signal,AbortSignal.timeout(10000)]);
+      const [response,boardRead]=await Promise.all([get(url,{credentials:'omit',signal}),
+        board ? get(deskUrl('board'),{credentials:'omit',signal}).then(r=>r.ok?r.json():null).catch(()=>null) : null]);
       if (!response.ok) throw Error('Activity unavailable');
       const page=await response.json();
       if (current.signal.aborted) return;
-      state=activityState(state,page);
+      state={...activityState(state,page),desk:boardCounters(boardRead)};
       delay=15000;
       onUpdate(state);
     } catch {
