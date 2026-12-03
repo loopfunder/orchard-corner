@@ -1,0 +1,11 @@
+{
+  "slot": "cornice-dentils",
+  "anchor": "fascia-tooth-bed",
+  "offset_m": [0, -0.00825, 0],
+  "width_m": 19.998,
+  "height_m": 0.137,
+  "depth_m": 0.154,
+  "divisions": 54,
+  "gauge_m": 0.027,
+  "profile": "paired accent"
+}
